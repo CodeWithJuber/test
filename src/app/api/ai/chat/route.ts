@@ -7,11 +7,6 @@ import {
   FATWA_REDIRECT_RESPONSE,
 } from '@/constants/ai';
 
-// Initialize OpenAI client
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 // Model to use - using GPT-4 Turbo as gpt-5.1 doesn't exist yet
 // Update this when newer models become available
 const MODEL = 'gpt-4-turbo-preview';
@@ -27,10 +22,27 @@ interface ChatRequest {
   locale?: string;
 }
 
+// Lazy-initialize OpenAI client
+let openaiClient: OpenAI | null = null;
+
+function getOpenAIClient(): OpenAI | null {
+  if (!process.env.OPENAI_API_KEY) {
+    return null;
+  }
+  if (!openaiClient) {
+    openaiClient = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    });
+  }
+  return openaiClient;
+}
+
 export async function POST(request: NextRequest) {
   try {
+    const openai = getOpenAIClient();
+
     // Check for API key
-    if (!process.env.OPENAI_API_KEY) {
+    if (!openai) {
       return NextResponse.json(
         { error: 'OpenAI API key not configured' },
         { status: 500 }

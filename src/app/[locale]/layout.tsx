@@ -1,22 +1,7 @@
 import { Metadata } from 'next';
-import { Inter, Amiri } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { ThemeProvider } from '@/components/theme-provider';
 import { getDirection } from '@/lib/utils';
-import { createTranslator } from '@/hooks/use-translations';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const amiri = Amiri({
-  weight: ['400', '700'],
-  subsets: ['arabic'],
-  variable: '--font-arabic',
-  display: 'swap',
-});
 
 const locales = ['en', 'ar', 'ur', 'hi'];
 
@@ -31,7 +16,6 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = createTranslator(locale);
 
   const titles: Record<string, string> = {
     en: 'DeenSphere - Islamic Prayer Times',
@@ -101,12 +85,11 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     <html
       lang={locale}
       dir={dir}
-      className={`${inter.variable} ${amiri.variable}`}
       suppressHydrationWarning
     >
       <body
-        className={`min-h-screen bg-islamic-pattern font-sans antialiased ${
-          isRTL ? 'font-arabic' : ''
+        className={`min-h-screen bg-islamic-pattern antialiased ${
+          isRTL ? 'font-arabic' : 'font-sans'
         }`}
       >
         <ThemeProvider
