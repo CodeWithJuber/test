@@ -85,5 +85,11 @@
     "locationFailed": "Failed to get location",
     "prayerTimesFailed": "Failed to load prayer times",
     "tryAgain": "Try Again"
+  },
+  "names": {
+    "title": "99 Names of Allah",
+    "todaysName": "Today's Name",
+    "showAll": "View all 99 Names",
+    "hideAll": "Hide Names"
   }
 }
