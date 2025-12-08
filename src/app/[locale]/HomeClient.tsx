@@ -11,6 +11,7 @@ import { LocationSearch } from '@/components/prayer/LocationSearch';
 import { SettingsPanel } from '@/components/prayer/SettingsPanel';
 import { DailyReflection } from '@/components/ai/DailyReflection';
 import { NamesOfAllah } from '@/components/islamic/NamesOfAllah';
+import { NotificationSettings } from '@/components/prayer/NotificationSettings';
 import { useTranslations } from '@/hooks/use-translations';
 import { useGeolocation } from '@/hooks/use-geolocation';
 import { getPrayerContextForCoordinates, type PrayerContextResult } from '@/lib/prayer-utils';
@@ -325,6 +326,9 @@ export function HomeClient({ locale }: HomeClientProps) {
 
                 {/* 99 Names of Allah */}
                 <NamesOfAllah locale={locale} />
+
+                {/* Notification Settings */}
+                <NotificationSettings locale={locale} />
               </div>
             </div>
           )}
