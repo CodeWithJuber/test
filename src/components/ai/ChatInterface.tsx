@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Send, Loader2, Sparkles, Heart, Frown, HelpCircle } from 'lucide-react';
+import { Send, Loader2, Sparkles, Heart, Frown, HelpCircle, BookOpen, Moon, Star, HandHeart } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 
@@ -91,27 +91,39 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
 
   const quickPrompts = [
     {
+      icon: BookOpen,
+      label: t('ai.quickPrompts.quran'),
+      prompt: 'Share a beautiful Quran verse with its meaning and how I can apply it today.',
+      mode: 'chat' as const,
+    },
+    {
+      icon: HandHeart,
+      label: t('ai.quickPrompts.dua'),
+      prompt: 'I need a dua for protection and blessings. Please share one.',
+      mode: 'dua' as const,
+    },
+    {
+      icon: Star,
+      label: t('ai.quickPrompts.sunnah'),
+      prompt: 'What is a Sunnah practice I can do today? Share a relevant hadith.',
+      mode: 'chat' as const,
+    },
+    {
+      icon: Moon,
+      label: t('ai.quickPrompts.dhikr'),
+      prompt: 'What dhikr should I do after prayer? Share the Arabic and meaning.',
+      mode: 'chat' as const,
+    },
+    {
       icon: Frown,
       label: t('ai.quickPrompts.anxious'),
-      prompt: 'I feel anxious and need comfort. Please share a dua to help calm my heart.',
-      mode: 'dua' as const,
-    },
-    {
-      icon: Heart,
-      label: t('ai.quickPrompts.grateful'),
-      prompt: 'I feel grateful today. Please share a dua of gratitude.',
-      mode: 'dua' as const,
-    },
-    {
-      icon: Frown,
-      label: t('ai.quickPrompts.sad'),
-      prompt: 'I feel sad and need spiritual comfort. Please share a comforting dua.',
+      prompt: 'I feel anxious and worried. Please share Islamic guidance and a calming dua.',
       mode: 'dua' as const,
     },
     {
       icon: HelpCircle,
       label: t('ai.quickPrompts.guidance'),
-      prompt: 'I need spiritual guidance. What advice can you share?',
+      prompt: 'I need guidance on becoming a better Muslim. What should I focus on?',
       mode: 'chat' as const,
     },
   ];
@@ -143,16 +155,16 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
             </p>
 
             {/* Quick Prompts */}
-            <div className="grid w-full grid-cols-2 gap-2">
+            <div className="grid w-full grid-cols-2 sm:grid-cols-3 gap-2">
               {quickPrompts.map((item, index) => (
                 <button
                   key={index}
                   onClick={() => handleQuickPrompt(item.prompt, item.mode)}
                   disabled={isLoading}
-                  className="flex items-center gap-2 rounded-lg bg-surface-100 px-3 py-2 text-start text-sm text-surface-600 transition-colors hover:bg-surface-200 disabled:opacity-50 dark:bg-surface-800 dark:text-surface-300 dark:hover:bg-surface-700"
+                  className="flex flex-col items-center gap-1 rounded-lg bg-surface-100 px-3 py-3 text-center text-sm text-surface-600 transition-colors hover:bg-surface-200 disabled:opacity-50 dark:bg-surface-800 dark:text-surface-300 dark:hover:bg-surface-700"
                 >
-                  <item.icon className="h-4 w-4 flex-shrink-0 text-primary-500" />
-                  <span className="truncate">{item.label}</span>
+                  <item.icon className="h-5 w-5 text-primary-500" />
+                  <span className="text-xs">{item.label}</span>
                 </button>
               ))}
             </div>

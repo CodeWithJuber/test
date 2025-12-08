@@ -82,10 +82,10 @@ export async function POST(request: NextRequest) {
 
     // Add language instruction
     const languageInstructions: Record<string, string> = {
-      en: 'Respond in English.',
-      ar: 'Respond primarily in Arabic (العربية). You may include English transliterations for duas.',
-      ur: 'Respond primarily in Urdu (اردو). You may include Arabic for duas with Urdu explanation.',
-      hi: 'Respond primarily in Hindi (हिन्दी). You may include Arabic for duas with Hindi explanation.',
+      en: 'Respond in English. Include Arabic text for Quran verses and duas with transliteration.',
+      ar: 'Respond primarily in Arabic (العربية). Include English transliterations for duas when helpful.',
+      ur: 'Respond primarily in Urdu (اردو). Include Arabic for Quran/duas with Urdu explanation and transliteration.',
+      hi: 'Respond in Hindustani (हिन्दुस्तानी) - the mixed Hindi-Urdu used by Indian Muslims. Use Islamic terms like नमाज़, रोज़ा, दुआ, ज़िक्र, etc. Include Arabic for Quran/duas with transliteration and meaning.',
     };
 
     systemPrompt += `\n\n${languageInstructions[locale] || languageInstructions.en}`;
