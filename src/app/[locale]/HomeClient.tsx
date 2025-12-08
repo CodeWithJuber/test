@@ -44,6 +44,9 @@ interface HomeClientProps {
 export function HomeClient({ locale }: HomeClientProps) {
   const { t } = useTranslations(locale);
 
+  // Mounted state to prevent hydration mismatch
+  const [mounted, setMounted] = useState(false);
+
   // State
   const [location, setLocation] = useState<StoredLocation | null>(null);
   const [prayerData, setPrayerData] = useState<PrayerContextResult | null>(null);
@@ -53,6 +56,11 @@ export function HomeClient({ locale }: HomeClientProps) {
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  // Set mounted after hydration
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Geolocation hook
   const geolocation = useGeolocation();
@@ -228,14 +236,14 @@ export function HomeClient({ locale }: HomeClientProps) {
     }
   };
 
-  // Loading state
-  if (isLoading && !prayerData) {
+  // Loading state - show consistent loading UI until mounted
+  if (!mounted || (isLoading && !prayerData)) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
           <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary-500" />
           <p className="mt-4 text-surface-500 dark:text-surface-400">
-            {t('location.detecting')}
+            {mounted ? t('location.detecting') : ''}
           </p>
         </div>
       </div>
