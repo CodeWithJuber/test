@@ -89,6 +89,8 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    // Match root path
+    '/',
     // Match all paths except static files
     '/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)',
   ],
