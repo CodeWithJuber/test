@@ -91,5 +91,15 @@
     "todaysName": "Today's Name",
     "showAll": "View all 99 Names",
     "hideAll": "Hide Names"
+  },
+  "notifications": {
+    "title": "Prayer Notifications",
+    "enabled": "Notifications enabled",
+    "disabled": "Tap to enable",
+    "notSupported": "Notifications not supported in this browser",
+    "permissionDenied": "Notification permission denied. Please enable in browser settings.",
+    "selectPrayers": "Get notified for:",
+    "remindBefore": "Remind me before prayer:",
+    "atTime": "At time"
   }
 }
