@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 250 252;
+    --foreground: 15 23 42;
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+    --primary: 5 150 105;
+    --primary-foreground: 255 255 255;
+    --secondary: 241 245 249;
+    --secondary-foreground: 15 23 42;
+    --muted: 241 245 249;
+    --muted-foreground: 100 116 139;
+    --accent: 245 158 11;
+    --accent-foreground: 255 255 255;
+    --border: 226 232 240;
+    --ring: 5 150 105;
+  }
+
+  .dark {
+    --background: 15 23 42;
+    --foreground: 248 250 252;
+    --card: 30 41 59;
+    --card-foreground: 248 250 252;
+    --primary: 16 185 129;
+    --primary-foreground: 255 255 255;
+    --secondary: 51 65 85;
+    --secondary-foreground: 248 250 252;
+    --muted: 51 65 85;
+    --muted-foreground: 148 163 184;
+    --accent: 251 191 36;
+    --accent-foreground: 15 23 42;
+    --border: 51 65 85;
+    --ring: 16 185 129;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-50 text-surface-900 antialiased;
+    @apply dark:bg-surface-950 dark:text-surface-50;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Islamic geometric pattern background */
+  .bg-islamic-pattern {
+    background-color: rgb(var(--background));
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23059669' fill-opacity='0.04'%3E%3Cpath d='M40 40L20 20v40l20-20zm0 0l20-20v40L40 40zm20-20H20l20 20 20-20zm0 40H20l20-20 20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .dark .bg-islamic-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.06'%3E%3Cpath d='M40 40L20 20v40l20-20zm0 0l20-20v40L40 40zm20-20H20l20 20 20-20zm0 40H20l20-20 20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Card styles */
+  .card {
+    @apply rounded-2xl border border-surface-200 bg-white/80 p-6 shadow-sm backdrop-blur-sm;
+    @apply dark:border-surface-700 dark:bg-surface-800/80;
+    @apply transition-all duration-300 hover:shadow-md;
+  }
+
+  .card-elevated {
+    @apply card shadow-lg;
+    @apply dark:shadow-surface-900/50;
+  }
+
+  /* Button base styles */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium;
+    @apply transition-all duration-200 ease-in-out;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
+    @apply disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white;
+    @apply hover:bg-primary-700 active:bg-primary-800;
+    @apply dark:bg-primary-500 dark:hover:bg-primary-600;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface-100 text-surface-900;
+    @apply hover:bg-surface-200 active:bg-surface-300;
+    @apply dark:bg-surface-700 dark:text-surface-100 dark:hover:bg-surface-600;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-surface-600;
+    @apply hover:bg-surface-100 hover:text-surface-900;
+    @apply dark:text-surface-400 dark:hover:bg-surface-800 dark:hover:text-surface-100;
+  }
+
+  .btn-icon {
+    @apply btn h-10 w-10 p-0;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full rounded-xl border border-surface-300 bg-white px-4 py-2.5 text-sm;
+    @apply placeholder:text-surface-400;
+    @apply focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20;
+    @apply dark:border-surface-600 dark:bg-surface-800 dark:text-surface-100;
+    @apply dark:placeholder:text-surface-500 dark:focus:border-primary-400;
+    @apply transition-colors duration-200;
+  }
+
+  /* Select styles */
+  .select {
+    @apply input appearance-none cursor-pointer;
+    @apply bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat pe-10;
+  }
+
+  /* Prayer time highlight */
+  .prayer-current {
+    @apply relative overflow-hidden rounded-xl bg-primary-50 dark:bg-primary-900/30;
+  }
+
+  .prayer-current::before {
+    content: '';
+    @apply absolute inset-y-0 start-0 w-1 bg-primary-500;
+  }
+
+  /* Countdown styling */
+  .countdown {
+    @apply font-mono text-2xl font-bold tracking-wider text-primary-600 dark:text-primary-400;
+  }
+
+  /* Compass styling */
+  .compass-ring {
+    @apply rounded-full border-4 border-primary-200 dark:border-primary-800;
+    @apply bg-gradient-to-br from-white to-surface-100;
+    @apply dark:from-surface-800 dark:to-surface-900;
+  }
+
+  /* Arabic text styling */
+  .arabic-text {
+    font-family: var(--font-arabic), 'Amiri', serif;
+    @apply text-lg leading-relaxed;
+  }
+
+  /* Hijri date styling */
+  .hijri-date {
+    font-family: var(--font-arabic), 'Amiri', serif;
+    @apply text-xl font-semibold text-primary-700 dark:text-primary-300;
+  }
+
+  /* AI Chat bubble styles */
+  .chat-bubble {
+    @apply max-w-[85%] rounded-2xl px-4 py-3;
+  }
+
+  .chat-bubble-user {
+    @apply chat-bubble ms-auto bg-primary-600 text-white;
+    @apply rounded-ee-md;
+  }
+
+  .chat-bubble-assistant {
+    @apply chat-bubble me-auto bg-surface-100 text-surface-900;
+    @apply dark:bg-surface-700 dark:text-surface-100;
+    @apply rounded-es-md;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--muted)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--muted));
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  /* RTL/LTR logical properties helpers */
+  .text-start {
+    text-align: start;
+  }
+
+  .text-end {
+    text-align: end;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text text-transparent;
+    @apply dark:from-primary-400 dark:to-accent-400;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md;
+    @apply dark:bg-surface-900/70;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Pulse glow effect for current prayer */
+  .glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% {
+      box-shadow: 0 0 5px rgb(5 150 105 / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px rgb(5 150 105 / 0.5);
+    }
+  }
+}

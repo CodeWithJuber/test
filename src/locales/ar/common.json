@@ -1,0 +1,89 @@
+{
+  "app": {
+    "name": "دين سفير",
+    "tagline": "رفيقك الروحي اليومي",
+    "description": "مواقيت الصلاة الإسلامية العالمية مع الإرشاد الروحي المدعوم بالذكاء الاصطناعي"
+  },
+  "prayers": {
+    "fajr": "الفجر",
+    "sunrise": "الشروق",
+    "dhuhr": "الظهر",
+    "asr": "العصر",
+    "maghrib": "المغرب",
+    "isha": "العشاء",
+    "imsak": "الإمساك",
+    "midnight": "منتصف الليل"
+  },
+  "labels": {
+    "today": "اليوم",
+    "nextPrayer": "الصلاة القادمة",
+    "currentPrayer": "الصلاة الحالية",
+    "timeRemaining": "الوقت المتبقي",
+    "prayerTimes": "مواقيت الصلاة",
+    "hijriDate": "التاريخ الهجري",
+    "gregorianDate": "التاريخ الميلادي",
+    "qibla": "اتجاه القبلة",
+    "qiblaCompass": "بوصلة القبلة",
+    "degrees": "درجة"
+  },
+  "location": {
+    "title": "الموقع",
+    "search": "ابحث عن مدينة...",
+    "useCurrentLocation": "استخدم موقعي الحالي",
+    "detecting": "جاري تحديد الموقع...",
+    "permissionDenied": "تم رفض إذن الموقع",
+    "changeLocation": "تغيير الموقع",
+    "topCities": "المدن الشائعة"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "calculationMethod": "طريقة الحساب",
+    "asrSchool": "حساب العصر",
+    "standard": "قياسي (شافعي، مالكي، حنبلي)",
+    "hanafi": "حنفي",
+    "highLatitude": "تعديل خطوط العرض العالية",
+    "middleOfNight": "منتصف الليل",
+    "seventhOfNight": "سُبع الليل",
+    "angleBased": "على أساس الزاوية",
+    "showImsak": "إظهار الإمساك",
+    "showMidnight": "إظهار منتصف الليل",
+    "save": "حفظ الإعدادات"
+  },
+  "theme": {
+    "title": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
+  },
+  "language": {
+    "title": "اللغة",
+    "en": "English",
+    "ar": "العربية",
+    "ur": "اردو",
+    "hi": "हिन्दी"
+  },
+  "ai": {
+    "title": "الرفيق الروحي",
+    "subtitle": "اطلب الإرشاد أو الأدعية أو التأملات الروحية",
+    "placeholder": "اطرح سؤالاً...",
+    "send": "إرسال",
+    "todayReflection": "تأمل اليوم",
+    "quickPrompts": {
+      "anxious": "أشعر بالقلق",
+      "grateful": "أشعر بالامتنان",
+      "sad": "أشعر بالحزن",
+      "guidance": "أحتاج إرشاداً"
+    },
+    "disclaimer": "يقدم هذا الذكاء الاصطناعي دعماً روحياً ولكنه لا يستطيع إصدار فتاوى. يرجى استشارة العلماء المؤهلين للأحكام الدينية.",
+    "typing": "جاري التفكير..."
+  },
+  "footer": {
+    "madeWith": "صُنع بإيمان وعناية",
+    "topCities": "المدن الشائعة"
+  },
+  "errors": {
+    "locationFailed": "فشل في الحصول على الموقع",
+    "prayerTimesFailed": "فشل في تحميل مواقيت الصلاة",
+    "tryAgain": "حاول مرة أخرى"
+  }
+}

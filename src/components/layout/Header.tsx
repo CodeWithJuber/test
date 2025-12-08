@@ -1,0 +1,246 @@
+'use client';
+
+import { useState } from 'react';
+import { useTheme } from 'next-themes';
+import { useRouter, usePathname } from 'next/navigation';
+import {
+  Sun,
+  Moon,
+  Monitor,
+  Globe,
+  Settings,
+  Menu,
+  X,
+  ChevronDown,
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useTranslations } from '@/hooks/use-translations';
+import { setStoredLocale } from '@/lib/storage';
+
+interface HeaderProps {
+  locale: string;
+  onSettingsClick: () => void;
+}
+
+const localeNames: Record<string, string> = {
+  en: 'English',
+  ar: 'العربية',
+  ur: 'اردو',
+  hi: 'हिन्दी',
+};
+
+export function Header({ locale, onSettingsClick }: HeaderProps) {
+  const { t } = useTranslations(locale);
+  const { theme, setTheme } = useTheme();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [isLanguageOpen, setIsLanguageOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleLocaleChange = (newLocale: string) => {
+    setStoredLocale(newLocale);
+    setIsLanguageOpen(false);
+
+    // Replace the current locale segment in the path
+    const segments = pathname.split('/');
+    segments[1] = newLocale;
+    router.push(segments.join('/'));
+  };
+
+  const cycleTheme = () => {
+    if (theme === 'light') {
+      setTheme('dark');
+    } else if (theme === 'dark') {
+      setTheme('system');
+    } else {
+      setTheme('light');
+    }
+  };
+
+  const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor;
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-surface-200 bg-white/80 backdrop-blur-md dark:border-surface-700 dark:bg-surface-900/80">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex h-16 items-center justify-between">
+          {/* Logo */}
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-lg shadow-primary-500/25">
+              <svg
+                className="h-6 w-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M12 3a9 9 0 0 1 9 9c0 3.9-3.1 7.1-7 7.9V21h-4v-1.1c-3.9-.8-7-4-7-7.9a9 9 0 0 1 9-9z" />
+                <path d="M12 7v5l3 3" />
+              </svg>
+            </div>
+            <div>
+              <h1 className="text-lg font-bold text-surface-900 dark:text-white">
+                {t('app.name')}
+              </h1>
+              <p className="hidden text-xs text-surface-500 dark:text-surface-400 sm:block">
+                {t('app.tagline')}
+              </p>
+            </div>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden items-center gap-2 md:flex">
+            {/* Language Selector */}
+            <div className="relative">
+              <button
+                onClick={() => setIsLanguageOpen(!isLanguageOpen)}
+                className={cn(
+                  'btn-ghost flex items-center gap-2 rounded-xl px-3 py-2',
+                  isLanguageOpen && 'bg-surface-100 dark:bg-surface-800'
+                )}
+              >
+                <Globe className="h-4 w-4" />
+                <span className="text-sm">{localeNames[locale]}</span>
+                <ChevronDown
+                  className={cn(
+                    'h-4 w-4 transition-transform',
+                    isLanguageOpen && 'rotate-180'
+                  )}
+                />
+              </button>
+
+              {isLanguageOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-10"
+                    onClick={() => setIsLanguageOpen(false)}
+                  />
+                  <div className="absolute end-0 top-full z-20 mt-2 w-40 rounded-xl border border-surface-200 bg-white py-1 shadow-lg dark:border-surface-700 dark:bg-surface-800">
+                    {Object.entries(localeNames).map(([code, name]) => (
+                      <button
+                        key={code}
+                        onClick={() => handleLocaleChange(code)}
+                        className={cn(
+                          'flex w-full items-center px-4 py-2 text-start text-sm transition-colors',
+                          code === locale
+                            ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300'
+                            : 'text-surface-700 hover:bg-surface-100 dark:text-surface-300 dark:hover:bg-surface-700'
+                        )}
+                      >
+                        {name}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* Theme Toggle */}
+            <button
+              onClick={cycleTheme}
+              className="btn-ghost btn-icon"
+              title={t('theme.title')}
+            >
+              <ThemeIcon className="h-5 w-5" />
+            </button>
+
+            {/* Settings */}
+            <button
+              onClick={onSettingsClick}
+              className="btn-ghost btn-icon"
+              title={t('settings.title')}
+            >
+              <Settings className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="btn-ghost btn-icon md:hidden"
+          >
+            {isMobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="border-t border-surface-200 py-4 dark:border-surface-700 md:hidden">
+            <div className="space-y-2">
+              {/* Language Options */}
+              <div className="px-2">
+                <p className="mb-2 text-xs font-medium uppercase text-surface-500">
+                  {t('language.title')}
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {Object.entries(localeNames).map(([code, name]) => (
+                    <button
+                      key={code}
+                      onClick={() => {
+                        handleLocaleChange(code);
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className={cn(
+                        'rounded-lg px-3 py-2 text-sm transition-colors',
+                        code === locale
+                          ? 'bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300'
+                          : 'bg-surface-100 text-surface-700 dark:bg-surface-800 dark:text-surface-300'
+                      )}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Theme Options */}
+              <div className="px-2 pt-2">
+                <p className="mb-2 text-xs font-medium uppercase text-surface-500">
+                  {t('theme.title')}
+                </p>
+                <div className="flex gap-2">
+                  {[
+                    { value: 'light', icon: Sun, label: t('theme.light') },
+                    { value: 'dark', icon: Moon, label: t('theme.dark') },
+                    { value: 'system', icon: Monitor, label: t('theme.system') },
+                  ].map(({ value, icon: Icon, label }) => (
+                    <button
+                      key={value}
+                      onClick={() => setTheme(value)}
+                      className={cn(
+                        'flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors',
+                        theme === value
+                          ? 'bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300'
+                          : 'bg-surface-100 text-surface-700 dark:bg-surface-800 dark:text-surface-300'
+                      )}
+                    >
+                      <Icon className="h-4 w-4" />
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Settings Button */}
+              <div className="px-2 pt-2">
+                <button
+                  onClick={() => {
+                    onSettingsClick();
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="btn-secondary w-full"
+                >
+                  <Settings className="h-4 w-4" />
+                  <span>{t('settings.title')}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
