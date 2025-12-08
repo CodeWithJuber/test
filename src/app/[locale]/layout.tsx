@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ThemeProvider } from '@/components/theme-provider';
-import { getDirection } from '@/lib/utils';
+import { LocaleProvider } from '@/components/locale-provider';
 
 const locales = ['en', 'ar', 'ur', 'hi'];
 
@@ -78,29 +78,20 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
 
-  const dir = getDirection(locale);
-  const isRTL = dir === 'rtl';
+  const isRTL = locale === 'ar' || locale === 'ur';
 
   return (
-    <html
-      lang={locale}
-      dir={dir}
-      suppressHydrationWarning
-    >
-      <body
-        className={`min-h-screen bg-islamic-pattern antialiased ${
-          isRTL ? 'font-arabic' : 'font-sans'
-        }`}
+    <LocaleProvider locale={locale} dir={isRTL ? 'rtl' : 'ltr'}>
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="system"
+        enableSystem
+        disableTransitionOnChange
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <div className={`min-h-screen bg-islamic-pattern antialiased ${isRTL ? 'font-arabic' : 'font-sans'}`}>
           {children}
-        </ThemeProvider>
-      </body>
-    </html>
+        </div>
+      </ThemeProvider>
+    </LocaleProvider>
   );
 }
