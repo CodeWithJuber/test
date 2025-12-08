@@ -1,0 +1,89 @@
+{
+  "app": {
+    "name": "DeenSphere",
+    "tagline": "आपका दैनिक आध्यात्मिक साथी",
+    "description": "AI-संचालित आध्यात्मिक मार्गदर्शन के साथ वैश्विक इस्लामी नमाज़ के समय"
+  },
+  "prayers": {
+    "fajr": "फ़ज्र",
+    "sunrise": "सूर्योदय",
+    "dhuhr": "ज़ुहर",
+    "asr": "अस्र",
+    "maghrib": "मग़रिब",
+    "isha": "इशा",
+    "imsak": "इम्साक",
+    "midnight": "आधी रात"
+  },
+  "labels": {
+    "today": "आज",
+    "nextPrayer": "अगली नमाज़",
+    "currentPrayer": "वर्तमान नमाज़",
+    "timeRemaining": "शेष समय",
+    "prayerTimes": "नमाज़ के समय",
+    "hijriDate": "हिजरी तारीख़",
+    "gregorianDate": "ईसवी तारीख़",
+    "qibla": "क़िबला दिशा",
+    "qiblaCompass": "क़िबला कंपास",
+    "degrees": "डिग्री"
+  },
+  "location": {
+    "title": "स्थान",
+    "search": "शहर खोजें...",
+    "useCurrentLocation": "मेरा वर्तमान स्थान उपयोग करें",
+    "detecting": "स्थान का पता लगाया जा रहा है...",
+    "permissionDenied": "स्थान अनुमति अस्वीकृत",
+    "changeLocation": "स्थान बदलें",
+    "topCities": "लोकप्रिय शहर"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "calculationMethod": "गणना विधि",
+    "asrSchool": "अस्र गणना",
+    "standard": "मानक (शाफ़ई, मालिकी, हंबली)",
+    "hanafi": "हनफ़ी",
+    "highLatitude": "उच्च अक्षांश समायोजन",
+    "middleOfNight": "आधी रात",
+    "seventhOfNight": "रात का सातवां हिस्सा",
+    "angleBased": "कोण आधारित",
+    "showImsak": "इम्साक दिखाएं",
+    "showMidnight": "आधी रात दिखाएं",
+    "save": "सेटिंग्स सहेजें"
+  },
+  "theme": {
+    "title": "थीम",
+    "light": "लाइट",
+    "dark": "डार्क",
+    "system": "सिस्टम"
+  },
+  "language": {
+    "title": "भाषा",
+    "en": "English",
+    "ar": "العربية",
+    "ur": "اردو",
+    "hi": "हिन्दी"
+  },
+  "ai": {
+    "title": "आध्यात्मिक साथी",
+    "subtitle": "मार्गदर्शन, दुआएं, या आध्यात्मिक विचारों के लिए पूछें",
+    "placeholder": "सवाल पूछें...",
+    "send": "भेजें",
+    "todayReflection": "आज का विचार",
+    "quickPrompts": {
+      "anxious": "मैं चिंतित हूं",
+      "grateful": "मैं आभारी हूं",
+      "sad": "मैं दुखी हूं",
+      "guidance": "मुझे मार्गदर्शन चाहिए"
+    },
+    "disclaimer": "यह AI आध्यात्मिक सहायता प्रदान करता है लेकिन फ़तवा नहीं दे सकता। कृपया धार्मिक निर्णयों के लिए योग्य विद्वानों से परामर्श करें।",
+    "typing": "सोच रहा है..."
+  },
+  "footer": {
+    "madeWith": "आस्था और देखभाल के साथ बनाया गया",
+    "topCities": "लोकप्रिय शहर"
+  },
+  "errors": {
+    "locationFailed": "स्थान प्राप्त करने में विफल",
+    "prayerTimesFailed": "नमाज़ के समय लोड करने में विफल",
+    "tryAgain": "पुनः प्रयास करें"
+  }
+}

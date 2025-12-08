@@ -1,0 +1,89 @@
+{
+  "app": {
+    "name": "دین سفیئر",
+    "tagline": "آپ کا روزانہ روحانی ساتھی",
+    "description": "مصنوعی ذہانت کی مدد سے عالمی اسلامی نماز کے اوقات اور روحانی رہنمائی"
+  },
+  "prayers": {
+    "fajr": "فجر",
+    "sunrise": "طلوع آفتاب",
+    "dhuhr": "ظہر",
+    "asr": "عصر",
+    "maghrib": "مغرب",
+    "isha": "عشاء",
+    "imsak": "امساک",
+    "midnight": "نصف شب"
+  },
+  "labels": {
+    "today": "آج",
+    "nextPrayer": "اگلی نماز",
+    "currentPrayer": "موجودہ نماز",
+    "timeRemaining": "باقی وقت",
+    "prayerTimes": "نماز کے اوقات",
+    "hijriDate": "ہجری تاریخ",
+    "gregorianDate": "عیسوی تاریخ",
+    "qibla": "قبلہ کی سمت",
+    "qiblaCompass": "قبلہ نما",
+    "degrees": "ڈگری"
+  },
+  "location": {
+    "title": "مقام",
+    "search": "شہر تلاش کریں...",
+    "useCurrentLocation": "میرا موجودہ مقام استعمال کریں",
+    "detecting": "مقام کا پتہ لگایا جا رہا ہے...",
+    "permissionDenied": "مقام کی اجازت مسترد",
+    "changeLocation": "مقام تبدیل کریں",
+    "topCities": "مشہور شہر"
+  },
+  "settings": {
+    "title": "ترتیبات",
+    "calculationMethod": "حساب کا طریقہ",
+    "asrSchool": "عصر کا حساب",
+    "standard": "معیاری (شافعی، مالکی، حنبلی)",
+    "hanafi": "حنفی",
+    "highLatitude": "اونچے عرض البلد کی تعدیل",
+    "middleOfNight": "نصف شب",
+    "seventhOfNight": "رات کا ساتواں حصہ",
+    "angleBased": "زاویہ پر مبنی",
+    "showImsak": "امساک دکھائیں",
+    "showMidnight": "نصف شب دکھائیں",
+    "save": "ترتیبات محفوظ کریں"
+  },
+  "theme": {
+    "title": "تھیم",
+    "light": "روشن",
+    "dark": "تاریک",
+    "system": "سسٹم"
+  },
+  "language": {
+    "title": "زبان",
+    "en": "English",
+    "ar": "العربية",
+    "ur": "اردو",
+    "hi": "हिन्दी"
+  },
+  "ai": {
+    "title": "روحانی ساتھی",
+    "subtitle": "رہنمائی، دعائیں، یا روحانی تفکرات کے لیے پوچھیں",
+    "placeholder": "سوال پوچھیں...",
+    "send": "بھیجیں",
+    "todayReflection": "آج کا تفکر",
+    "quickPrompts": {
+      "anxious": "میں پریشان ہوں",
+      "grateful": "میں شکر گزار ہوں",
+      "sad": "میں اداس ہوں",
+      "guidance": "مجھے رہنمائی چاہیے"
+    },
+    "disclaimer": "یہ AI روحانی مدد فراہم کرتا ہے لیکن فتوی نہیں دے سکتا۔ براہ کرم مذہبی احکام کے لیے اہل علماء سے مشورہ کریں۔",
+    "typing": "سوچ رہا ہے..."
+  },
+  "footer": {
+    "madeWith": "ایمان اور محبت سے بنایا گیا",
+    "topCities": "مشہور شہر"
+  },
+  "errors": {
+    "locationFailed": "مقام حاصل کرنے میں ناکام",
+    "prayerTimesFailed": "نماز کے اوقات لوڈ کرنے میں ناکام",
+    "tryAgain": "دوبارہ کوشش کریں"
+  }
+}

@@ -9,7 +9,7 @@ import {
   resolveCalculationMethodId,
 } from '../prayer-settings';
 
-const ALADHAN_TIMINGS_URL = 'http://api.aladhan.com/v1/timings';
+const ALADHAN_TIMINGS_URL = 'https://api.aladhan.com/v1/timings';
 
 type NullableTimingsResponse = AladhanTimingsResponse | null;
 
