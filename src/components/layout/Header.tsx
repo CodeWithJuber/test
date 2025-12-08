@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTheme } from 'next-themes';
 import { useRouter, usePathname } from 'next/navigation';
 import {
@@ -31,11 +31,17 @@ const localeNames: Record<string, string> = {
 
 export function Header({ locale, onSettingsClick }: HeaderProps) {
   const { t } = useTranslations(locale);
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, resolvedTheme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Set mounted after hydration
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleLocaleChange = (newLocale: string) => {
     setStoredLocale(newLocale);
@@ -47,17 +53,19 @@ export function Header({ locale, onSettingsClick }: HeaderProps) {
     router.push(segments.join('/'));
   };
 
+  // Use mounted state to avoid hydration mismatch
+  const currentTheme = mounted ? theme : 'system';
+  const ThemeIcon = currentTheme === 'dark' ? Moon : currentTheme === 'light' ? Sun : Monitor;
+
   const cycleTheme = () => {
-    if (theme === 'light') {
+    if (currentTheme === 'light') {
       setTheme('dark');
-    } else if (theme === 'dark') {
+    } else if (currentTheme === 'dark') {
       setTheme('system');
     } else {
       setTheme('light');
     }
   };
-
-  const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor;
 
   return (
     <header className="sticky top-0 z-50 border-b border-surface-200 bg-white/80 backdrop-blur-md dark:border-surface-700 dark:bg-surface-900/80">
@@ -212,7 +220,7 @@ export function Header({ locale, onSettingsClick }: HeaderProps) {
                       onClick={() => setTheme(value)}
                       className={cn(
                         'flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors',
-                        theme === value
+                        currentTheme === value
                           ? 'bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300'
                           : 'bg-surface-100 text-surface-700 dark:bg-surface-800 dark:text-surface-300'
                       )}
