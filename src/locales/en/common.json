@@ -4,6 +4,24 @@
     "tagline": "Your Daily Spiritual Companion",
     "description": "Global Islamic prayer times with AI-powered spiritual guidance"
   },
+  "welcome": {
+    "subtitle": "Your complete Islamic companion for prayer times, Qibla direction, and spiritual guidance",
+    "setLocation": "Set Your Location",
+    "detectLocation": "Detect My Location",
+    "or": "or search manually",
+    "features": {
+      "prayers": "Prayer Times",
+      "qibla": "Qibla",
+      "hijri": "Hijri Date",
+      "ai": "AI Guide"
+    }
+  },
+  "tabs": {
+    "prayers": "Prayers",
+    "qibla": "Qibla",
+    "names": "99 Names",
+    "chat": "AI Chat"
+  },
   "prayers": {
     "fajr": "Fajr",
     "sunrise": "Sunrise",
@@ -69,10 +87,12 @@
     "send": "Send",
     "todayReflection": "Today's Reflection",
     "quickPrompts": {
-      "anxious": "I feel anxious",
-      "grateful": "I feel grateful",
-      "sad": "I feel sad",
-      "guidance": "I need guidance"
+      "quran": "Quran Verse",
+      "dua": "Daily Dua",
+      "sunnah": "Daily Sunnah",
+      "dhikr": "Dhikr",
+      "anxious": "I'm Worried",
+      "guidance": "Guidance"
     },
     "disclaimer": "This AI provides spiritual support but cannot issue fatwas. Please consult qualified scholars for religious rulings.",
     "typing": "Thinking..."
