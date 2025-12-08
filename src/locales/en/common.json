@@ -19,8 +19,9 @@
   "tabs": {
     "prayers": "Prayers",
     "qibla": "Qibla",
-    "names": "99 Names",
-    "chat": "AI Chat"
+    "calendar": "Calendar",
+    "names": "Names",
+    "chat": "Chat"
   },
   "prayers": {
     "fajr": "Fajr",
@@ -121,5 +122,14 @@
     "selectPrayers": "Get notified for:",
     "remindBefore": "Remind me before prayer:",
     "atTime": "At time"
+  },
+  "calendar": {
+    "title": "Islamic Calendar",
+    "hijri": "Hijri",
+    "monthly": "Monthly",
+    "today": "Today",
+    "date": "Date",
+    "showingFirst": "Showing first",
+    "days": "days"
   }
 }

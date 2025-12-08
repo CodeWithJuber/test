@@ -19,8 +19,9 @@
   "tabs": {
     "prayers": "الصلوات",
     "qibla": "القبلة",
-    "names": "٩٩ اسماً",
-    "chat": "المحادثة"
+    "calendar": "التقويم",
+    "names": "الأسماء",
+    "chat": "محادثة"
   },
   "prayers": {
     "fajr": "الفجر",
@@ -121,5 +122,14 @@
     "selectPrayers": "تلقي إشعارات لـ:",
     "remindBefore": "ذكّرني قبل الصلاة:",
     "atTime": "في الوقت"
+  },
+  "calendar": {
+    "title": "التقويم الإسلامي",
+    "hijri": "هجري",
+    "monthly": "شهري",
+    "today": "اليوم",
+    "date": "التاريخ",
+    "showingFirst": "عرض أول",
+    "days": "أيام"
   }
 }
