@@ -16,6 +16,114 @@ interface ChatInterfaceProps {
   className?: string;
 }
 
+// Component to render formatted AI response
+function FormattedResponse({ content }: { content: string }) {
+  // Parse content for special formatting
+  const formatContent = (text: string) => {
+    const parts: React.ReactNode[] = [];
+    let currentIndex = 0;
+    let keyIndex = 0;
+
+    // Pattern for Arabic text (Quran/Hadith)
+    const arabicPattern = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\s\u064B-\u065F\u0670]*[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+/g;
+
+    // Pattern for Quran references like (Surah Al-Baqarah 2:255) or [2:255]
+    const quranRefPattern = /\((?:Surah\s+)?([^)]+\s+)?(\d+:\d+(?:-\d+)?)\)|\[(\d+:\d+(?:-\d+)?)\]/gi;
+
+    // Pattern for Hadith references
+    const hadithRefPattern = /\((?:Sahih\s+)?(?:Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah|Nasa'i|Muwatta)[^)]*\)/gi;
+
+    // Split by lines for better formatting
+    const lines = text.split('\n');
+
+    return lines.map((line, lineIndex) => {
+      // Check if line is mostly Arabic (Quran/Hadith text)
+      const arabicMatches = line.match(arabicPattern);
+      const isArabicLine = arabicMatches && arabicMatches.join('').length > line.length * 0.5;
+
+      // Check if line is a transliteration (contains common transliteration patterns)
+      const isTransliteration = /^[A-Za-z\s\-'`āīūēōĀĪŪĒŌ.,!?]+$/.test(line.trim()) &&
+        line.includes("'") && line.length > 20;
+
+      // Check for section headers
+      const isHeader = /^(##?\s+|Arabic:|Translation:|Transliteration:|Meaning:|When to recite:|Source:|Reference:|Hadith:|Quran:|Dua:|)/.test(line);
+
+      if (isArabicLine) {
+        // Arabic text - style as Quran/Hadith
+        return (
+          <div
+            key={lineIndex}
+            className="my-3 p-4 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-xl border-r-4 border-emerald-500"
+          >
+            <p className="font-arabic text-xl leading-loose text-right text-surface-900 dark:text-white" dir="rtl">
+              {line}
+            </p>
+          </div>
+        );
+      }
+
+      if (isTransliteration) {
+        // Transliteration
+        return (
+          <p key={lineIndex} className="my-2 italic text-surface-600 dark:text-surface-400 text-sm">
+            {line}
+          </p>
+        );
+      }
+
+      if (isHeader) {
+        const headerText = line.replace(/^##?\s+/, '').replace(/:$/, '');
+        return (
+          <p key={lineIndex} className="mt-4 mb-2 font-semibold text-emerald-700 dark:text-emerald-400 text-sm">
+            {headerText}:
+          </p>
+        );
+      }
+
+      // Regular text with inline formatting
+      let formattedLine = line;
+
+      // Highlight Quran references
+      formattedLine = formattedLine.replace(
+        quranRefPattern,
+        '<span class="text-emerald-600 dark:text-emerald-400 font-medium">$&</span>'
+      );
+
+      // Highlight Hadith references
+      formattedLine = formattedLine.replace(
+        hadithRefPattern,
+        '<span class="text-amber-600 dark:text-amber-400 font-medium text-sm">$&</span>'
+      );
+
+      // Highlight SAW, PBUH, etc.
+      formattedLine = formattedLine.replace(
+        /\((?:SAW|PBUH|صلى الله عليه وسلم|ﷺ)\)/g,
+        '<span class="text-emerald-500">ﷺ</span>'
+      );
+
+      // Highlight RA
+      formattedLine = formattedLine.replace(
+        /\((?:RA|رضي الله عنه|رضي الله عنها)\)/g,
+        '<span class="text-surface-500 text-xs">(رضي الله عنه)</span>'
+      );
+
+      if (line.trim() === '') {
+        return <div key={lineIndex} className="h-2" />;
+      }
+
+      return (
+        <p
+          key={lineIndex}
+          className="my-1 text-sm leading-relaxed"
+          dangerouslySetInnerHTML={{ __html: formattedLine }}
+        />
+      );
+    });
+  };
+
+  return <div className="space-y-1">{formatContent(content)}</div>;
+}
+
 export function ChatInterface({ locale, className }: ChatInterfaceProps) {
   const { t } = useTranslations(locale);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -93,37 +201,37 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
     {
       icon: BookOpen,
       label: t('ai.quickPrompts.quran'),
-      prompt: 'Share a beautiful Quran verse with its meaning and how I can apply it today.',
+      prompt: 'Share a beautiful Quran verse with Arabic text, transliteration, translation, and brief explanation.',
       mode: 'chat' as const,
     },
     {
       icon: HandHeart,
       label: t('ai.quickPrompts.dua'),
-      prompt: 'I need a dua for protection and blessings. Please share one.',
+      prompt: 'Share a dua for protection with Arabic, transliteration, and meaning.',
       mode: 'dua' as const,
     },
     {
       icon: Star,
       label: t('ai.quickPrompts.sunnah'),
-      prompt: 'What is a Sunnah practice I can do today? Share a relevant hadith.',
+      prompt: 'Share a Sunnah practice with relevant Hadith (Arabic if available), source, and how to practice it.',
       mode: 'chat' as const,
     },
     {
       icon: Moon,
       label: t('ai.quickPrompts.dhikr'),
-      prompt: 'What dhikr should I do after prayer? Share the Arabic and meaning.',
+      prompt: 'What dhikr should I do after prayer? Share Arabic text, transliteration, meaning, and reward.',
       mode: 'chat' as const,
     },
     {
       icon: Frown,
       label: t('ai.quickPrompts.anxious'),
-      prompt: 'I feel anxious and worried. Please share Islamic guidance and a calming dua.',
+      prompt: 'I feel anxious. Share Islamic guidance with a calming dua (Arabic, transliteration, meaning).',
       mode: 'dua' as const,
     },
     {
       icon: HelpCircle,
       label: t('ai.quickPrompts.guidance'),
-      prompt: 'I need guidance on becoming a better Muslim. What should I focus on?',
+      prompt: 'How can I become a better Muslim? Share practical advice with Quran/Hadith references.',
       mode: 'chat' as const,
     },
   ];
@@ -132,7 +240,7 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
     <div className={cn('card flex h-[500px] flex-col', className)}>
       {/* Header */}
       <div className="mb-4 flex items-center gap-3 border-b border-surface-200 pb-4 dark:border-surface-700">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 text-white">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white">
           <Sparkles className="h-5 w-5" />
         </div>
         <div>
@@ -149,7 +257,7 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
       <div className="scrollbar-thin flex-1 space-y-4 overflow-y-auto pe-2">
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <Sparkles className="mb-3 h-10 w-10 text-primary-300 dark:text-primary-700" />
+            <Sparkles className="mb-3 h-10 w-10 text-emerald-300 dark:text-emerald-700" />
             <p className="mb-4 text-sm text-surface-500 dark:text-surface-400">
               {t('ai.subtitle')}
             </p>
@@ -163,7 +271,7 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
                   disabled={isLoading}
                   className="flex flex-col items-center gap-1 rounded-lg bg-surface-100 px-3 py-3 text-center text-sm text-surface-600 transition-colors hover:bg-surface-200 disabled:opacity-50 dark:bg-surface-800 dark:text-surface-300 dark:hover:bg-surface-700"
                 >
-                  <item.icon className="h-5 w-5 text-primary-500" />
+                  <item.icon className="h-5 w-5 text-emerald-500" />
                   <span className="text-xs">{item.label}</span>
                 </button>
               ))}
@@ -181,22 +289,27 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
               >
                 <div
                   className={cn(
+                    'max-w-[90%]',
                     message.role === 'user'
-                      ? 'chat-bubble-user'
-                      : 'chat-bubble-assistant'
+                      ? 'bg-emerald-500 text-white rounded-2xl rounded-br-md px-4 py-2'
+                      : 'bg-surface-100 dark:bg-surface-800 text-surface-900 dark:text-white rounded-2xl rounded-bl-md px-4 py-3'
                   )}
                 >
-                  <p className="whitespace-pre-wrap text-sm">{message.content}</p>
+                  {message.role === 'assistant' ? (
+                    <FormattedResponse content={message.content} />
+                  ) : (
+                    <p className="text-sm">{message.content}</p>
+                  )}
                 </div>
               </div>
             ))}
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="chat-bubble-assistant">
+                <div className="bg-surface-100 dark:bg-surface-800 rounded-2xl rounded-bl-md px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span className="text-sm">{t('ai.typing')}</span>
+                    <Loader2 className="h-4 w-4 animate-spin text-emerald-500" />
+                    <span className="text-sm text-surface-600 dark:text-surface-400">{t('ai.typing')}</span>
                   </div>
                 </div>
               </div>
@@ -230,7 +343,7 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
         <button
           onClick={() => sendMessage(input)}
           disabled={isLoading || !input.trim()}
-          className="btn-primary px-4"
+          className="flex items-center justify-center px-4 py-2 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white rounded-xl transition-colors"
         >
           {isLoading ? (
             <Loader2 className="h-5 w-5 animate-spin" />
