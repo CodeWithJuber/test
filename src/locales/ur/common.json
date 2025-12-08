@@ -19,8 +19,9 @@
   "tabs": {
     "prayers": "نماز",
     "qibla": "قبلہ",
-    "names": "99 نام",
-    "chat": "گفتگو"
+    "calendar": "کیلنڈر",
+    "names": "نام",
+    "chat": "چیٹ"
   },
   "prayers": {
     "fajr": "فجر",
@@ -121,5 +122,14 @@
     "selectPrayers": "اطلاع حاصل کریں:",
     "remindBefore": "نماز سے پہلے یاد دہانی:",
     "atTime": "وقت پر"
+  },
+  "calendar": {
+    "title": "اسلامی کیلنڈر",
+    "hijri": "ہجری",
+    "monthly": "ماہانہ",
+    "today": "آج",
+    "date": "تاریخ",
+    "showingFirst": "پہلے",
+    "days": "دن دکھائے جا رہے ہیں"
   }
 }
