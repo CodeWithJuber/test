@@ -165,6 +165,10 @@
     "today": "Today",
     "date": "Date",
     "showingFirst": "Showing first",
-    "days": "days"
+    "days": "days",
+    "loadMore": "Load more days",
+    "showAll": "Show full month",
+    "allDaysLoaded": "All days loaded",
+    "showingDays": "Showing {{count}} of {{total}} days"
   }
 }
