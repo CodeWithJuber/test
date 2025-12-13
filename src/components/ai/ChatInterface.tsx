@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 
 import { useTranslations } from '@/hooks/use-translations';
+import { normalizeAssistantText } from '@/lib/normalizeAssistantText';
 import { cn } from '@/lib/utils';
 import { Chat } from './Chat';
 import { QuickPrompt } from './ChatToolbar';
