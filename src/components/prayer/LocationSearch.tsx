@@ -193,7 +193,7 @@ export function LocationSearch({
                 <div className="flex flex-col items-center gap-2 text-surface-500 dark:text-surface-400">
                   <AlertCircle className="h-5 w-5 text-amber-500" />
                   <p className="text-sm">
-                    {t('location.noResults').replace('{{query}}', query)}
+                    {t('location.noResults', { query })}
                   </p>
                   <p className="text-xs text-surface-400 dark:text-surface-500">
                     {t('location.tryDifferentSearch')}
