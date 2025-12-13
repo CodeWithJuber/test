@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { Search, MapPin, Loader2, X } from 'lucide-react';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { Search, MapPin, Loader2, X, AlertCircle } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import { searchCities, type City } from '@/constants/cities';
 import { cn, debounce } from '@/lib/utils';
@@ -29,23 +29,28 @@ export function LocationSearch({
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<City[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Debounced search
-  const debouncedSearch = useCallback(
-    debounce((searchQuery: string) => {
-      const cities = searchCities(searchQuery);
-      setResults(cities);
-    }, 200),
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((searchQuery: string) => {
+        const cities = searchCities(searchQuery);
+        setResults(cities);
+        setIsSearching(false);
+      }, 200),
     []
   );
 
   useEffect(() => {
     if (query.length >= 2) {
+      setIsSearching(true);
       debouncedSearch(query);
     } else {
       setResults([]);
+      setIsSearching(false);
     }
   }, [query, debouncedSearch]);
 
@@ -119,6 +124,7 @@ export function LocationSearch({
               placeholder={t('location.search')}
               className="input ps-10"
               autoFocus
+              aria-label={t('location.search')}
             />
             {query && (
               <button
@@ -173,12 +179,27 @@ export function LocationSearch({
             </div>
           )}
 
-          {/* No Results */}
-          {query.length >= 2 && results.length === 0 && (
+          {/* Status states */}
+          {query.length >= 2 && (
             <div className="border-t border-surface-100 p-4 text-center dark:border-surface-700">
-              <p className="text-sm text-surface-500 dark:text-surface-400">
-                No cities found for "{query}"
-              </p>
+              {isSearching && (
+                <div className="flex items-center justify-center gap-2 text-sm text-surface-500 dark:text-surface-400">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>{t('location.searching')}</span>
+                </div>
+              )}
+
+              {!isSearching && results.length === 0 && (
+                <div className="flex flex-col items-center gap-2 text-surface-500 dark:text-surface-400">
+                  <AlertCircle className="h-5 w-5 text-amber-500" />
+                  <p className="text-sm">
+                    {t('location.noResults').replace('{{query}}', query)}
+                  </p>
+                  <p className="text-xs text-surface-400 dark:text-surface-500">
+                    {t('location.tryDifferentSearch')}
+                  </p>
+                </div>
+              )}
             </div>
           )}
         </div>
