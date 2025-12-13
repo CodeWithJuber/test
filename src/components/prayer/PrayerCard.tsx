@@ -15,6 +15,7 @@ interface PrayerCardProps {
   remainingMs: number;
   showImsak?: boolean;
   showMidnight?: boolean;
+  onChangeLocation?: () => void;
 }
 
 const prayerIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -48,9 +49,11 @@ export function PrayerCard({
   remainingMs: initialRemainingMs,
   showImsak = false,
   showMidnight = false,
+  onChangeLocation,
 }: PrayerCardProps) {
   const { t } = useTranslations(locale);
   const [remainingMs, setRemainingMs] = useState(initialRemainingMs);
+  const isRTL = locale === 'ar' || locale === 'ur';
 
   // Update countdown every second
   useEffect(() => {
@@ -78,7 +81,7 @@ export function PrayerCard({
   const mainPrayers = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
   return (
-    <div className="card">
+    <div className="card" dir={isRTL ? 'rtl' : 'ltr'}>
       {/* Hijri & Gregorian Date */}
       <div className="mb-6 text-center">
         {date.hijri && (
@@ -94,8 +97,8 @@ export function PrayerCard({
       </div>
 
       {/* Next Prayer Highlight */}
-      <div className="mb-6 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 p-6 text-white shadow-lg shadow-primary-500/25">
-        <div className="flex items-center justify-between">
+      <div className="mb-6 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 p-6 text-white shadow-lg shadow-primary-500/25 ring-1 ring-white/10">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm font-medium text-primary-100">
               {t('labels.nextPrayer')}
@@ -117,6 +120,20 @@ export function PrayerCard({
               {formatTimeRemaining(remainingMs)}
             </p>
           </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <span className="rounded-full bg-white/15 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white/90">
+            {t('labels.prayerTimes')}
+          </span>
+          {onChangeLocation && (
+            <button
+              onClick={onChangeLocation}
+              className="min-h-[44px] rounded-xl bg-white px-4 py-2 text-sm font-semibold text-primary-700 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {t('location.changeLocation')}
+            </button>
+          )}
         </div>
       </div>
 

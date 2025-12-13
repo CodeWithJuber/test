@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { cookies } from 'next/headers';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -30,8 +31,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const locale = cookies().get('NEXT_LOCALE')?.value || 'en';
+  const dir = locale === 'ar' || locale === 'ur' ? 'rtl' : 'ltr';
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} dir={dir} suppressHydrationWarning>
       <body suppressHydrationWarning>
         {children}
       </body>
