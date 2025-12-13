@@ -64,7 +64,8 @@
     "permissionDenied": "Location permission denied",
     "enableLocationHelp": "Enable location in your browser settings to auto-detect, or search manually.",
     "changeLocation": "Change Location",
-    "topCities": "Popular Cities"
+    "topCities": "Popular Cities",
+    "current": "Current"
   },
   "settings": {
     "title": "Settings",
@@ -114,6 +115,7 @@
     "placeholder": "Ask a question...",
     "send": "Send",
     "todayReflection": "Today's Reflection",
+    "refresh": "Refresh reflection",
     "stalled": "The response is taking longer than usual. Tap retry to try again.",
     "timeout": "The request is taking too long. Please try again.",
     "cancelled": "Generation stopped.",
@@ -135,12 +137,17 @@
   },
   "footer": {
     "madeWith": "Made with faith and care",
-    "topCities": "Popular Cities"
+    "topCities": "Popular Cities",
+    "copyright": "© {{year}} {{app}}. All rights reserved."
   },
   "errors": {
     "locationFailed": "Failed to get location",
     "prayerTimesFailed": "Failed to load prayer times",
-    "tryAgain": "Try Again"
+    "tryAgain": "Try Again",
+    "locationPermission": "Location permission denied. Please allow access in your browser settings.",
+    "locationUnavailable": "Location unavailable. Please try again or search manually.",
+    "locationTimeout": "Location request timed out. Please try again.",
+    "reflectionFailed": "Unable to load reflection"
   },
   "names": {
     "title": "99 Names of Allah",

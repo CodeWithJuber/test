@@ -64,7 +64,8 @@
     "permissionDenied": "जगह की इजाज़त नहीं मिली",
     "enableLocationHelp": "Enable location in your browser settings to auto-detect, or search manually.",
     "changeLocation": "जगह बदलें",
-    "topCities": "मशहूर शहर"
+    "topCities": "मशहूर शहर",
+    "current": "वर्तमान"
   },
   "settings": {
     "title": "सेटिंग्स",
@@ -114,6 +115,7 @@
     "placeholder": "सवाल पूछें...",
     "send": "भेजें",
     "todayReflection": "आज का तफ़क्कुर",
+    "refresh": "चिंतन रीफ्रेश करें",
     "stalled": "जवाब सामान्य से ज़्यादा समय ले रहा है। दोबारा कोशिश करें।",
     "timeout": "अनुरोध में ज़्यादा समय लग रहा है। दोबारा कोशिश करें।",
     "cancelled": "जनरेशन रोकी गई।",
@@ -135,12 +137,17 @@
   },
   "footer": {
     "madeWith": "ईमान और मोहब्बत से बनाया गया",
-    "topCities": "मशहूर शहर"
+    "topCities": "मशहूर शहर",
+    "copyright": "© {{year}} {{app}}. सर्वाधिकार सुरक्षित।"
   },
   "errors": {
     "locationFailed": "जगह का पता नहीं चला",
     "prayerTimesFailed": "नमाज़ के वक़्त लोड नहीं हुए",
-    "tryAgain": "दोबारा कोशिश करें"
+    "tryAgain": "दोबारा कोशिश करें",
+    "locationPermission": "जगह की अनुमति अस्वीकृत। कृपया ब्राउज़र सेटिंग्स में सक्षम करें।",
+    "locationUnavailable": "जगह उपलब्ध नहीं। कृपया दोबारा कोशिश करें या मैन्युअल खोजें।",
+    "locationTimeout": "जगह अनुरोध का समय समाप्त हुआ। कृपया दोबारा कोशिश करें।",
+    "reflectionFailed": "चिंतन लोड नहीं हो सका"
   },
   "names": {
     "title": "अल्लाह के 99 नाम",

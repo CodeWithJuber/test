@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Compass, Navigation, AlertCircle, Smartphone, Info } from 'lucide-react';
 
 import { useTranslations } from '@/hooks/use-translations';
-import { getCardinalDirection } from '@/lib/api/qibla';
 import { cn } from '@/lib/utils';
 import { useDeviceOrientation } from '@/hooks/use-device-orientation';
 

@@ -265,7 +265,7 @@ export function HomeClient({ locale }: HomeClientProps) {
       <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-emerald-900 via-teal-800 to-cyan-900">
         <div className="text-center text-white">
           <div className="mb-4 text-6xl animate-pulse">🕌</div>
-          <h1 className="text-2xl font-bold mb-2">DeenSphere</h1>
+          <h1 className="text-2xl font-bold mb-2">{t('app.name')}</h1>
           <Loader2 className="mx-auto h-8 w-8 animate-spin" />
         </div>
       </div>
@@ -329,7 +329,7 @@ export function HomeClient({ locale }: HomeClientProps) {
                   <div className="p-2 bg-white/20 rounded-lg">
                     <MapPin className="h-4 w-4" />
                   </div>
-                  <div className="text-left">
+                  <div className="text-start">
                     <p className="font-semibold text-sm">{location.city}</p>
                     <p className="text-xs text-white/70">{location.country}</p>
                   </div>
@@ -338,7 +338,7 @@ export function HomeClient({ locale }: HomeClientProps) {
 
                 <div className="flex items-center gap-2 bg-white/15 rounded-xl px-3 py-2">
                   <Compass className="h-4 w-4" />
-                  <div className="text-left">
+                  <div className="text-start">
                     <p className="text-xs text-white/70">{t('labels.qibla')}</p>
                     <p className="font-semibold text-sm">{Math.round(qiblaDirection)}°</p>
                   </div>
@@ -350,10 +350,10 @@ export function HomeClient({ locale }: HomeClientProps) {
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                   {/* Hijri Date */}
                   {prayerData.date.hijri && (
-                    <div className="text-center sm:text-left flex-1">
-                      <p className="text-white/70 text-xs mb-1">{t('labels.hijriDate')}</p>
-                      <p className="font-arabic text-xl sm:text-2xl font-bold leading-tight">
-                        {prayerData.date.hijri.day} {prayerData.date.hijri.month.ar} {prayerData.date.hijri.year} هـ
+                  <div className="text-center sm:text-start flex-1">
+                    <p className="text-white/70 text-xs mb-1">{t('labels.hijriDate')}</p>
+                    <p className="font-arabic text-xl sm:text-2xl font-bold leading-tight">
+                      {prayerData.date.hijri.day} {prayerData.date.hijri.month.ar} {prayerData.date.hijri.year} هـ
                       </p>
                       <p className="text-white/80 text-sm mt-1">
                         {prayerData.date.hijri.month.en} {prayerData.date.hijri.day}, {prayerData.date.hijri.year} AH
@@ -364,7 +364,7 @@ export function HomeClient({ locale }: HomeClientProps) {
                   <div className="hidden sm:block w-px h-12 bg-white/20" />
 
                   {/* Gregorian Date */}
-                  <div className="text-center sm:text-right flex-1">
+                  <div className="text-center sm:text-end flex-1">
                     <p className="text-white/70 text-xs mb-1">{t('labels.gregorianDate')}</p>
                     <p className="text-lg font-semibold">
                       {prayerData.date.gregorian.weekday.en}

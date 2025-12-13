@@ -214,7 +214,7 @@ export function NotificationSettings({ locale, variant = 'card' }: NotificationS
                       : 'bg-surface-100 text-surface-700 hover:bg-surface-200 dark:bg-surface-800 dark:text-surface-300 dark:hover:bg-surface-700'
                   )}
                 >
-                  {mins === 0 ? t('notifications.atTime') : `${mins}m`}
+                  {mins === 0 ? t('notifications.atTime') : t('notifications.minutesShort', { minutes: mins })}
                 </button>
               ))}
             </div>

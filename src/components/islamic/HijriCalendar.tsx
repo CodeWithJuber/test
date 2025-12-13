@@ -231,7 +231,7 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
             </button>
             <div className="text-center">
               <p className="font-semibold text-surface-900 dark:text-white">
-                {GREGORIAN_MONTHS[selectedMonth]} {selectedYear}
+                {monthFormatter.format(new Date(selectedYear, selectedMonth, 1))} {selectedYear}
               </p>
             </div>
             <button

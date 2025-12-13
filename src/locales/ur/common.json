@@ -64,7 +64,8 @@
     "permissionDenied": "مقام کی اجازت مسترد",
     "enableLocationHelp": "Enable location in your browser settings to auto-detect, or search manually.",
     "changeLocation": "مقام تبدیل کریں",
-    "topCities": "مشہور شہر"
+    "topCities": "مشہور شہر",
+    "current": "موجودہ"
   },
   "settings": {
     "title": "ترتیبات",
@@ -114,6 +115,7 @@
     "placeholder": "سوال پوچھیں...",
     "send": "بھیجیں",
     "todayReflection": "آج کا تفکر",
+    "refresh": "تفکر تازہ کریں",
     "stalled": "جواب توقع سے زیادہ وقت لے رہا ہے۔ دوبارہ کوشش کریں۔",
     "timeout": "درخواست میں زیادہ وقت لگ رہا ہے۔ دوبارہ کوشش کریں۔",
     "cancelled": "جاری عمل روک دیا گیا۔",
@@ -135,12 +137,17 @@
   },
   "footer": {
     "madeWith": "ایمان اور محبت سے بنایا گیا",
-    "topCities": "مشہور شہر"
+    "topCities": "مشہور شہر",
+    "copyright": "© {{year}} {{app}}۔ جملہ حقوق محفوظ ہیں۔"
   },
   "errors": {
     "locationFailed": "مقام حاصل کرنے میں ناکام",
     "prayerTimesFailed": "نماز کے اوقات لوڈ کرنے میں ناکام",
-    "tryAgain": "دوبارہ کوشش کریں"
+    "tryAgain": "دوبارہ کوشش کریں",
+    "locationPermission": "لوکیشن کی اجازت مسترد کر دی گئی۔ براہ کرم براؤزر سیٹنگز میں اجازت دیں۔",
+    "locationUnavailable": "لوکیشن دستیاب نہیں۔ دوبارہ کوشش کریں یا دستی تلاش کریں۔",
+    "locationTimeout": "لوکیشن کی درخواست کا وقت ختم ہوگیا۔ دوبارہ کوشش کریں۔",
+    "reflectionFailed": "تفکر لوڈ نہیں ہو سکا"
   },
   "names": {
     "title": "اللہ کے 99 نام",
