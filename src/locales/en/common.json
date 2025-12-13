@@ -4,6 +4,12 @@
     "tagline": "Your Daily Spiritual Companion",
     "description": "Global Islamic prayer times with AI-powered spiritual guidance"
   },
+  "header": {
+    "language": "Language",
+    "preferences": "Preferences",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
   "welcome": {
     "subtitle": "Your complete Islamic companion for prayer times, Qibla direction, and spiritual guidance",
     "setLocation": "Set Your Location",
@@ -56,6 +62,7 @@
     "noResults": "No cities found for \"{{query}}\"",
     "tryDifferentSearch": "Try another spelling or search nearby cities",
     "permissionDenied": "Location permission denied",
+    "enableLocationHelp": "Enable location in your browser settings to auto-detect, or search manually.",
     "changeLocation": "Change Location",
     "topCities": "Popular Cities",
     "current": "Current"
@@ -87,6 +94,21 @@
     "ur": "اردو",
     "hi": "हिन्दी"
   },
+  "menu": {
+    "quickActions": "Quick actions",
+    "location": "Location",
+    "settings": "Settings",
+    "calculation": "Calculation Method",
+    "help": "About & Help",
+    "close": "Close"
+  },
+  "help": {
+    "title": "About DeenSphere",
+    "description": "Discover how DeenSphere keeps prayer times, Qibla guidance, and daily reflections close at hand on mobile.",
+    "supportTitle": "Need help?",
+    "supportCopy": "Visit the help section for tips or reach out to your local community for support and feedback.",
+    "close": "Close"
+  },
   "ai": {
     "title": "Spiritual Companion",
     "subtitle": "Ask for guidance, duas, or spiritual reflections",
@@ -95,6 +117,12 @@
     "todayReflection": "Today's Reflection",
     "refresh": "Refresh reflection",
     "stalled": "The response is taking longer than usual. Tap retry to try again.",
+    "timeout": "The request is taking too long. Please try again.",
+    "cancelled": "Generation stopped.",
+    "genericError": "Something went wrong. Please try again.",
+    "errorMessage": "I apologize, but I was unable to generate a response.",
+    "newMessages": "New messages",
+    "stop": "Stop",
     "dismiss": "Dismiss",
     "quickPrompts": {
       "quran": "Quran Verse",
@@ -131,12 +159,19 @@
     "title": "Prayer Notifications",
     "enabled": "Notifications enabled",
     "disabled": "Tap to enable",
-    "notSupported": "Notifications not supported in this browser",
-    "permissionDenied": "Notification permission denied. Please enable in browser settings.",
+    "notSupportedBrowser": "Not supported on this browser",
+    "permissionDenied": "Notification permission denied",
+    "permissionHelp": "Your browser is blocking alerts. Enable notifications from the address bar or site settings, then try again.",
+    "step1": "Click the padlock icon in your browser's address bar.",
+    "step2": "Open the notifications permission and switch it to Allow.",
+    "step3": "Reload the page if needed, then enable alerts below.",
+    "tryAgain": "Try again",
     "selectPrayers": "Get notified for:",
     "remindBefore": "Remind me before prayer:",
     "atTime": "At time",
-    "minutesShort": "{{minutes}}m"
+    "toggleLabel": "Toggle prayer notifications",
+    "manageFromSettings": "Browser notifications are stored on this device.",
+    "beta": "New"
   },
   "calendar": {
     "title": "Islamic Calendar",
@@ -145,25 +180,10 @@
     "today": "Today",
     "date": "Date",
     "showingFirst": "Showing first",
-    "days": "days"
-  },
-  "qibla": {
-    "live": "Live",
-    "yourHeading": "Your Heading",
-    "turn": "Turn",
-    "headingDegrees": "{{degrees}}° from North",
-    "facing": "Facing Qibla",
-    "turnDegrees": "Turn {{degrees}}°",
-    "enable": "Enable Live Compass",
-    "denied": "Compass access denied. Enable in settings.",
-    "unsupported": "Compass not available on this device.",
-    "pointDevice": "Point your device {{degrees}}° from North.",
-    "rotate": "Rotate your device until the arrow points up 🕋",
-    "cardinal": {
-      "n": "N",
-      "e": "E",
-      "s": "S",
-      "w": "W"
-    }
+    "days": "days",
+    "loadMore": "Load more days",
+    "showAll": "Show full month",
+    "allDaysLoaded": "All days loaded",
+    "showingDays": "Showing {{count}} of {{total}} days"
   }
 }

@@ -16,15 +16,20 @@ import {
 
 interface NotificationSettingsProps {
   locale: string;
+  variant?: 'card' | 'panel';
 }
 
-export function NotificationSettings({ locale }: NotificationSettingsProps) {
+export function NotificationSettings({ locale, variant = 'card' }: NotificationSettingsProps) {
   const { t } = useTranslations(locale);
   const [mounted, setMounted] = useState(false);
   const [supported, setSupported] = useState(false);
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>('default');
   const [settings, setSettings] = useState<NotificationSettingsType>(defaultNotificationSettings);
-  const [isExpanded, setIsExpanded] = useState(false);
+
+  const containerClass =
+    variant === 'panel'
+      ? 'rounded-xl border border-surface-200 bg-white p-4 shadow-sm dark:border-surface-700 dark:bg-surface-900'
+      : 'card';
 
   useEffect(() => {
     setMounted(true);
@@ -74,25 +79,27 @@ export function NotificationSettings({ locale }: NotificationSettingsProps) {
 
   if (!mounted) {
     return (
-      <div className="card animate-pulse">
+      <div className={cn(containerClass, 'animate-pulse')}>
         <div className="h-16 bg-surface-200 dark:bg-surface-700 rounded-lg" />
       </div>
     );
   }
 
-  if (!supported) {
-    return (
-      <div className="card">
-        <div className="flex items-center gap-3 text-surface-500 dark:text-surface-400">
-          <BellOff className="h-5 w-5" />
-          <p className="text-sm">{t('notifications.notSupported')}</p>
-        </div>
+  const renderUnsupported = () => (
+    <div className={containerClass}>
+      <div className="flex items-center gap-3 text-surface-500 dark:text-surface-400">
+        <BellOff className="h-5 w-5" />
+        <p className="text-sm">{t('notifications.notSupportedBrowser')}</p>
       </div>
-    );
+    </div>
+  );
+
+  if (!supported || permission === 'unsupported') {
+    return renderUnsupported();
   }
 
   return (
-    <div className="card">
+    <div className={containerClass}>
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -123,6 +130,7 @@ export function NotificationSettings({ locale }: NotificationSettingsProps) {
               ? 'bg-primary-500'
               : 'bg-surface-300 dark:bg-surface-600'
           )}
+          aria-label={t('notifications.toggleLabel')}
         >
           <span
             className={cn(
@@ -135,8 +143,26 @@ export function NotificationSettings({ locale }: NotificationSettingsProps) {
 
       {/* Permission Warning */}
       {permission === 'denied' && (
-        <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-400">
-          {t('notifications.permissionDenied')}
+        <div className="mt-4 space-y-3 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-400">
+          <div className="flex items-center gap-2 font-medium">
+            <BellOff className="h-4 w-4" />
+            <span>{t('notifications.permissionDenied')}</span>
+          </div>
+          <p className="text-xs leading-relaxed text-red-800/80 dark:text-red-200">
+            {t('notifications.permissionHelp')}
+          </p>
+          <ol className="list-decimal space-y-1 pl-5 text-xs text-red-800/80 dark:text-red-200">
+            <li>{t('notifications.step1')}</li>
+            <li>{t('notifications.step2')}</li>
+            <li>{t('notifications.step3')}</li>
+          </ol>
+          <button
+            onClick={handleRequestPermission}
+            className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-red-700"
+          >
+            <BellRing className="h-4 w-4" />
+            {t('notifications.tryAgain')}
+          </button>
         </div>
       )}
 

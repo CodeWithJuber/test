@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { X, Save } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import {
@@ -15,12 +15,14 @@ import {
   type StoredCalculationSettings,
 } from '@/lib/storage';
 import { cn } from '@/lib/utils';
+import { NotificationSettings } from './NotificationSettings';
 
 interface SettingsPanelProps {
   locale: string;
   isOpen: boolean;
   onClose: () => void;
   onSettingsChange: (settings: StoredCalculationSettings) => void;
+  focusSection?: 'calculation' | null;
 }
 
 export function SettingsPanel({
@@ -28,6 +30,7 @@ export function SettingsPanel({
   isOpen,
   onClose,
   onSettingsChange,
+  focusSection = null,
 }: SettingsPanelProps) {
   const { t } = useTranslations(locale);
   const isRTL = locale === 'ar' || locale === 'ur';
@@ -38,6 +41,8 @@ export function SettingsPanel({
     showImsak: false,
     showMidnight: false,
   });
+  const [highlightCalculation, setHighlightCalculation] = useState(false);
+  const calculationMethodRef = useRef<HTMLDivElement | null>(null);
 
   // Load settings on mount
   useEffect(() => {
@@ -46,6 +51,21 @@ export function SettingsPanel({
       setSettings(stored);
     }
   }, []);
+
+  useEffect(() => {
+    if (!isOpen || focusSection !== 'calculation') return;
+
+    const handle = window.setTimeout(() => {
+      setHighlightCalculation(false);
+    }, 1500);
+
+    if (calculationMethodRef.current) {
+      calculationMethodRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setHighlightCalculation(true);
+    }
+
+    return () => window.clearTimeout(handle);
+  }, [isOpen, focusSection]);
 
   const handleSave = () => {
     setStoredCalculationSettings(settings);
@@ -85,7 +105,7 @@ export function SettingsPanel({
         {/* Content */}
         <div className="space-y-6 p-6">
           {/* Calculation Method */}
-          <div>
+          <div ref={calculationMethodRef}>
             <label className="mb-2 block text-sm font-medium text-surface-700 dark:text-surface-300">
               {t('settings.calculationMethod')}
             </label>
@@ -97,7 +117,11 @@ export function SettingsPanel({
                   method: Number(e.target.value) as CalculationMethod,
                 }))
               }
-              className="select"
+              className={cn(
+                'select',
+                highlightCalculation &&
+                  'ring-2 ring-primary-500 ring-offset-2 ring-offset-white transition duration-200 dark:ring-offset-surface-900'
+              )}
             >
               {Object.entries(CALCULATION_METHOD_LABELS).map(([value, label]) => (
                 <option key={value} value={value}>
@@ -212,6 +236,24 @@ export function SettingsPanel({
                 <div className="absolute start-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5 dark:bg-surface-200" />
               </div>
             </label>
+          </div>
+
+          {/* Notification Preferences */}
+          <div className="space-y-3 rounded-2xl border border-surface-200 bg-surface-50 p-4 dark:border-surface-700 dark:bg-surface-800/60">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-surface-800 dark:text-white">
+                  {t('notifications.title')}
+                </p>
+                <p className="text-xs text-surface-500 dark:text-surface-400">
+                  {t('notifications.manageFromSettings')}
+                </p>
+              </div>
+              <span className="rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700 dark:bg-primary-900/30 dark:text-primary-300">
+                {t('notifications.beta')}
+              </span>
+            </div>
+            <NotificationSettings locale={locale} variant="panel" />
           </div>
         </div>
 

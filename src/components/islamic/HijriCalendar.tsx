@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Calendar, Clock, Loader2 } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
@@ -46,6 +47,8 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
   const [selectedYear, setSelectedYear] = useState(parseInt(currentDate.gregorian.year));
   const [monthlyTimes, setMonthlyTimes] = useState<MonthlyPrayerTime[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(10);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const currentHijriDay = parseInt(currentDate.hijri.day);
   const currentHijriMonth = currentDate.hijri.month.number;
@@ -84,6 +87,14 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
     fetchMonthlyTimes();
   }, [location, selectedMonth, selectedYear, viewMode]);
 
+  useEffect(() => {
+    if (monthlyTimes.length) {
+      setVisibleCount(Math.min(10, monthlyTimes.length));
+    } else {
+      setVisibleCount(0);
+    }
+  }, [monthlyTimes]);
+
   const goToPrevMonth = () => {
     if (selectedMonth === 0) {
       setSelectedMonth(11);
@@ -102,10 +113,37 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
     }
   };
 
-  const monthFormatter = new Intl.DateTimeFormat(
-    locale === 'ar' ? 'ar' : locale === 'ur' ? 'ur' : locale === 'hi' ? 'hi' : 'en',
-    { month: 'long' }
-  );
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0]?.clientX ?? null);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const deltaX = e.changedTouches[0]?.clientX - touchStartX;
+
+    if (deltaX && Math.abs(deltaX) > 50) {
+      if (deltaX > 0) {
+        goToPrevMonth();
+      } else {
+        goToNextMonth();
+      }
+    }
+
+    setTouchStartX(null);
+  };
+
+  const displayedDays = monthlyTimes.slice(0, visibleCount);
+
+  const loadMore = () => {
+    setVisibleCount((current) => Math.min(current + 10, monthlyTimes.length));
+  };
+
+  const showAllDays = () => setVisibleCount(monthlyTimes.length);
+
+  const GREGORIAN_MONTHS = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
 
   return (
     <div className="card">
@@ -182,7 +220,7 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
         </div>
       ) : (
         // Monthly Prayer Times View
-        <div>
+        <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
           {/* Month Navigation */}
           <div className="flex items-center justify-between mb-4">
             <button
@@ -209,47 +247,134 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
               <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
             </div>
           ) : (
-            <div className="overflow-x-auto -mx-4 px-4">
-              <table className="w-full text-xs">
-                <thead>
-                  <tr className="border-b border-surface-200 dark:border-surface-700">
-                    <th className="py-2 px-1 text-start font-medium text-surface-500">{t('calendar.date')}</th>
-                    <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.fajr')}</th>
-                    <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.dhuhr')}</th>
-                    <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.asr')}</th>
-                    <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.maghrib')}</th>
-                    <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.isha')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {monthlyTimes.slice(0, 10).map((day, index) => (
-                    <tr
+            <div className="-mx-4 px-4">
+              {/* Desktop/Table view */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="border-b border-surface-200 dark:border-surface-700">
+                      <th className="py-2 px-1 text-left font-medium text-surface-500">{t('calendar.date')}</th>
+                      <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.fajr')}</th>
+                      <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.sunrise')}</th>
+                      <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.dhuhr')}</th>
+                      <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.asr')}</th>
+                      <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.maghrib')}</th>
+                      <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.isha')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {displayedDays.map((day, index) => (
+                      <tr
+                        key={index}
+                        className={cn(
+                          'border-b border-surface-100 dark:border-surface-800',
+                          day.date === `${currentDate.gregorian.day}-${String(currentDate.gregorian.month.number).padStart(2, '0')}-${currentDate.gregorian.year}`
+                            ? 'bg-emerald-50 dark:bg-emerald-900/20'
+                            : ''
+                        )}
+                      >
+                        <td className="py-2 px-1">
+                          <span className="font-medium">{day.date.split('-')[0]}</span>
+                          <span className="text-surface-400 mx-1">/</span>
+                          <span className="text-surface-500">{day.hijriDay}</span>
+                        </td>
+                        <td className="py-2 px-1 text-center">{day.fajr}</td>
+                        <td className="py-2 px-1 text-center">{day.sunrise}</td>
+                        <td className="py-2 px-1 text-center">{day.dhuhr}</td>
+                        <td className="py-2 px-1 text-center">{day.asr}</td>
+                        <td className="py-2 px-1 text-center">{day.maghrib}</td>
+                        <td className="py-2 px-1 text-center">{day.isha}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile stacked view */}
+              <div className="md:hidden space-y-3">
+                {displayedDays.map((day, index) => {
+                  const isToday =
+                    day.date === `${currentDate.gregorian.day}-${String(currentDate.gregorian.month.number).padStart(2, '0')}-${currentDate.gregorian.year}`;
+
+                  return (
+                    <div
                       key={index}
                       className={cn(
-                        'border-b border-surface-100 dark:border-surface-800',
-                        day.date === `${currentDate.gregorian.day}-${String(currentDate.gregorian.month.number).padStart(2, '0')}-${currentDate.gregorian.year}`
-                          ? 'bg-emerald-50 dark:bg-emerald-900/20'
-                          : ''
+                        'rounded-xl border border-surface-100 dark:border-surface-800 bg-white/80 dark:bg-surface-900/60 shadow-sm p-3',
+                        isToday ? 'ring-1 ring-emerald-500/50' : ''
                       )}
                     >
-                      <td className="py-2 px-1">
-                        <span className="font-medium">{day.date.split('-')[0]}</span>
-                        <span className="text-surface-400 mx-1">/</span>
-                        <span className="text-surface-500">{day.hijriDay}</span>
-                      </td>
-                      <td className="py-2 px-1 text-center">{day.fajr}</td>
-                      <td className="py-2 px-1 text-center">{day.dhuhr}</td>
-                      <td className="py-2 px-1 text-center">{day.asr}</td>
-                      <td className="py-2 px-1 text-center">{day.maghrib}</td>
-                      <td className="py-2 px-1 text-center">{day.isha}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {monthlyTimes.length > 10 && (
-                <p className="text-center text-xs text-surface-500 mt-2">
-                  {t('calendar.showingFirst')} 10 {t('calendar.days')}
-                </p>
+                      <div className="flex items-center justify-between mb-2">
+                        <div>
+                          <p className="text-sm font-semibold text-surface-900 dark:text-white">{day.date.split('-')[0]}</p>
+                          <p className="text-xs text-surface-500">{t('calendar.hijri')} {day.hijriDay}</p>
+                        </div>
+                        {isToday && (
+                          <span className="flex items-center gap-1 text-emerald-600 text-xs font-medium">
+                            <Clock className="h-3.5 w-3.5" />
+                            {t('calendar.today')}
+                          </span>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-[11px]">
+                        <div className="flex justify-between rounded-lg bg-surface-50 dark:bg-surface-800/80 px-2 py-1">
+                          <span className="font-medium text-surface-600 dark:text-surface-300">{t('prayers.fajr')}</span>
+                          <span className="text-surface-900 dark:text-white">{day.fajr}</span>
+                        </div>
+                        <div className="flex justify-between rounded-lg bg-surface-50 dark:bg-surface-800/80 px-2 py-1">
+                          <span className="font-medium text-surface-600 dark:text-surface-300">{t('prayers.sunrise')}</span>
+                          <span className="text-surface-900 dark:text-white">{day.sunrise}</span>
+                        </div>
+                        <div className="flex justify-between rounded-lg bg-surface-50 dark:bg-surface-800/80 px-2 py-1">
+                          <span className="font-medium text-surface-600 dark:text-surface-300">{t('prayers.dhuhr')}</span>
+                          <span className="text-surface-900 dark:text-white">{day.dhuhr}</span>
+                        </div>
+                        <div className="flex justify-between rounded-lg bg-surface-50 dark:bg-surface-800/80 px-2 py-1">
+                          <span className="font-medium text-surface-600 dark:text-surface-300">{t('prayers.asr')}</span>
+                          <span className="text-surface-900 dark:text-white">{day.asr}</span>
+                        </div>
+                        <div className="flex justify-between rounded-lg bg-surface-50 dark:bg-surface-800/80 px-2 py-1">
+                          <span className="font-medium text-surface-600 dark:text-surface-300">{t('prayers.maghrib')}</span>
+                          <span className="text-surface-900 dark:text-white">{day.maghrib}</span>
+                        </div>
+                        <div className="flex justify-between rounded-lg bg-surface-50 dark:bg-surface-800/80 px-2 py-1">
+                          <span className="font-medium text-surface-600 dark:text-surface-300">{t('prayers.isha')}</span>
+                          <span className="text-surface-900 dark:text-white">{day.isha}</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Load more controls */}
+              {monthlyTimes.length > 0 && (
+                <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-surface-500">
+                  <span>
+                    {t('calendar.showingDays', {
+                      count: displayedDays.length,
+                      total: monthlyTimes.length,
+                    })}
+                  </span>
+                  {visibleCount < monthlyTimes.length ? (
+                    <div className="flex gap-2 justify-end">
+                      <button
+                        onClick={loadMore}
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-surface-900 text-white hover:bg-surface-800 transition-colors"
+                      >
+                        {t('calendar.loadMore')}
+                      </button>
+                      <button
+                        onClick={showAllDays}
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-500 text-white hover:bg-emerald-600 transition-colors"
+                      >
+                        {t('calendar.showAll')}
+                      </button>
+                    </div>
+                  ) : (
+                    <span className="text-emerald-600 font-medium">{t('calendar.allDaysLoaded')}</span>
+                  )}
+                </div>
               )}
             </div>
           )}
