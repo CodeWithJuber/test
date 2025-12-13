@@ -7,6 +7,7 @@ import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 import type { StoredLocation } from '@/lib/storage';
 import type { PrayerDate } from '@/types/prayer';
+import { Skeleton } from '../ui/Skeleton';
 
 interface HijriCalendarProps {
   locale: string;
@@ -153,11 +154,11 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
           <Calendar className="h-5 w-5 text-emerald-500" />
           {t('calendar.title')}
         </h3>
-        <div className="flex gap-1">
+        <div className="flex gap-2">
           <button
             onClick={() => setViewMode('calendar')}
             className={cn(
-              'px-3 py-1 text-xs rounded-lg transition-colors',
+              'px-4 py-2 text-xs rounded-lg transition-colors min-h-[44px]',
               viewMode === 'calendar'
                 ? 'bg-emerald-500 text-white'
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400'
@@ -168,7 +169,7 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
           <button
             onClick={() => setViewMode('monthly')}
             className={cn(
-              'px-3 py-1 text-xs rounded-lg transition-colors',
+              'px-4 py-2 text-xs rounded-lg transition-colors min-h-[44px]',
               viewMode === 'monthly'
                 ? 'bg-emerald-500 text-white'
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400'
@@ -222,10 +223,11 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
         // Monthly Prayer Times View
         <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
           {/* Month Navigation */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="mb-4 flex items-center justify-between">
             <button
               onClick={goToPrevMonth}
-              className="p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-surface-100 dark:hover:bg-surface-800"
+              aria-label={t('calendar.previousMonth')}
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -236,15 +238,24 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
             </div>
             <button
               onClick={goToNextMonth}
-              className="p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-surface-100 dark:hover:bg-surface-800"
+              aria-label={t('calendar.nextMonth')}
             >
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
 
           {isLoading ? (
-            <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+            <div className="space-y-3">
+              <Skeleton className="h-10 w-full" />
+              <div className="space-y-2 rounded-xl border border-surface-100 p-3 dark:border-surface-800">
+                {[...Array(3)].map((_, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <Skeleton className="h-4 w-16" />
+                    <Skeleton className="h-3 flex-1" />
+                  </div>
+                ))}
+              </div>
             </div>
           ) : (
             <div className="-mx-4 px-4">
