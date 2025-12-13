@@ -66,7 +66,7 @@ export function Footer({ locale, onCitySelect }: FooterProps) {
           </div>
 
           <p className="text-xs text-surface-400 dark:text-surface-500">
-            © {new Date().getFullYear()} {t('app.name')}. All rights reserved.
+            {t('footer.copyright', { year: new Date().getFullYear(), app: t('app.name') })}
           </p>
         </div>
       </div>

@@ -53,6 +53,7 @@ export function PrayerCard({
 }: PrayerCardProps) {
   const { t } = useTranslations(locale);
   const [remainingMs, setRemainingMs] = useState(initialRemainingMs);
+  const isRTL = locale === 'ar' || locale === 'ur';
 
   // Update countdown every second
   useEffect(() => {
@@ -80,7 +81,7 @@ export function PrayerCard({
   const mainPrayers = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
   return (
-    <div className="card">
+    <div className="card" dir={isRTL ? 'rtl' : 'ltr'}>
       {/* Hijri & Gregorian Date */}
       <div className="mb-6 text-center">
         {date.hijri && (
