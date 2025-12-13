@@ -124,11 +124,19 @@
     "title": "Prayer Notifications",
     "enabled": "Notifications enabled",
     "disabled": "Tap to enable",
-    "notSupported": "Notifications not supported in this browser",
-    "permissionDenied": "Notification permission denied. Please enable in browser settings.",
+    "notSupportedBrowser": "Not supported on this browser",
+    "permissionDenied": "Notification permission denied",
+    "permissionHelp": "Your browser is blocking alerts. Enable notifications from the address bar or site settings, then try again.",
+    "step1": "Click the padlock icon in your browser's address bar.",
+    "step2": "Open the notifications permission and switch it to Allow.",
+    "step3": "Reload the page if needed, then enable alerts below.",
+    "tryAgain": "Try again",
     "selectPrayers": "Get notified for:",
     "remindBefore": "Remind me before prayer:",
-    "atTime": "At time"
+    "atTime": "At time",
+    "toggleLabel": "Toggle prayer notifications",
+    "manageFromSettings": "Browser notifications are stored on this device.",
+    "beta": "New"
   },
   "calendar": {
     "title": "Islamic Calendar",
