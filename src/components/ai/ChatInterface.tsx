@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Send, Loader2, Sparkles, Heart, Frown, HelpCircle, BookOpen, Moon, Star, HandHeart } from 'lucide-react';
+import { Send, Loader2, Sparkles, Frown, HelpCircle, BookOpen, Moon, Star, HandHeart, RefreshCw } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 
@@ -129,6 +129,9 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isStalled, setIsStalled] = useState(false);
+  const [lastPrompt, setLastPrompt] = useState<{ content: string; mode: 'chat' | 'dua' } | null>(null);
+  const stallTimer = useRef<NodeJS.Timeout | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -137,7 +140,7 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, [messages, isLoading, isStalled]);
 
   const sendMessage = async (content: string, mode: 'chat' | 'dua' = 'chat') => {
     if (!content.trim() || isLoading) return;
@@ -151,6 +154,11 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
     setMessages((prev) => [...prev, userMessage]);
     setInput('');
     setIsLoading(true);
+    setIsStalled(false);
+    setLastPrompt({ content: content.trim(), mode });
+
+    if (stallTimer.current) clearTimeout(stallTimer.current);
+    stallTimer.current = setTimeout(() => setIsStalled(true), 12000);
 
     try {
       const response = await fetch('/api/ai/chat', {
@@ -188,13 +196,24 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
           'I apologize, but I encountered an error. Please try again later.',
       };
       setMessages((prev) => [...prev, errorMessage]);
+      setIsStalled(true);
     } finally {
       setIsLoading(false);
+      if (stallTimer.current) {
+        clearTimeout(stallTimer.current);
+        stallTimer.current = null;
+      }
     }
   };
 
   const handleQuickPrompt = (prompt: string, mode: 'chat' | 'dua' = 'dua') => {
     sendMessage(prompt, mode);
+  };
+
+  const handleRetry = () => {
+    if (lastPrompt) {
+      sendMessage(lastPrompt.content, lastPrompt.mode);
+    }
   };
 
   const quickPrompts = [
@@ -305,18 +324,56 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
             ))}
 
             {isLoading && (
-              <div className="flex justify-start">
-                <div className="bg-surface-100 dark:bg-surface-800 rounded-2xl rounded-bl-md px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <Loader2 className="h-4 w-4 animate-spin text-emerald-500" />
-                    <span className="text-sm text-surface-600 dark:text-surface-400">{t('ai.typing')}</span>
-                  </div>
+            <div className="flex justify-start">
+              <div className="bg-surface-100 dark:bg-surface-800 rounded-2xl rounded-bl-md px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin text-emerald-500" />
+                  <span className="text-sm text-surface-600 dark:text-surface-400">{t('ai.typing')}</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+            {isStalled && (
+              <div className="flex flex-col items-start gap-2 text-sm text-surface-600 dark:text-surface-400">
+                <div className="flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 dark:bg-amber-900/30">
+                  <RefreshCw className="h-4 w-4 text-amber-600" />
+                  <span>{t('ai.stalled')}</span>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={handleRetry}
+                    className="rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-600 transition-colors"
+                  >
+                    {t('errors.tryAgain')}
+                  </button>
+                  <button
+                    onClick={() => setIsStalled(false)}
+                    className="rounded-lg border border-surface-200 px-3 py-2 text-xs font-medium text-surface-600 hover:bg-surface-100 dark:border-surface-700 dark:text-surface-300 dark:hover:bg-surface-800"
+                  >
+                    {t('ai.dismiss')}
+                  </button>
                 </div>
               </div>
             )}
             <div ref={messagesEndRef} />
           </>
         )}
+      </div>
+
+      {/* Quick prompts remain accessible even after chatting */}
+      <div className="mt-3 hidden gap-2 overflow-x-auto pb-1 sm:flex">
+        {quickPrompts.map((item, index) => (
+          <button
+            key={index}
+            onClick={() => handleQuickPrompt(item.prompt, item.mode)}
+            disabled={isLoading}
+            className="inline-flex min-w-[140px] items-center gap-2 rounded-lg bg-surface-100 px-3 py-2 text-sm text-surface-600 transition-colors hover:bg-surface-200 disabled:opacity-50 dark:bg-surface-800 dark:text-surface-300 dark:hover:bg-surface-700"
+          >
+            <item.icon className="h-4 w-4 text-emerald-500" />
+            <span className="text-xs">{item.label}</span>
+          </button>
+        ))}
       </div>
 
       {/* Disclaimer */}

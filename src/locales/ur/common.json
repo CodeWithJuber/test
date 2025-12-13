@@ -52,6 +52,9 @@
     "search": "شہر تلاش کریں...",
     "useCurrentLocation": "میرا موجودہ مقام استعمال کریں",
     "detecting": "مقام کا پتہ لگایا جا رہا ہے...",
+    "searching": "تلاش جاری ہے...",
+    "noResults": "\"{{query}}\" کے لیے کوئی شہر نہیں ملا",
+    "tryDifferentSearch": "مختلف املا آزمائیں یا قریب کے شہر تلاش کریں",
     "permissionDenied": "مقام کی اجازت مسترد",
     "changeLocation": "مقام تبدیل کریں",
     "topCities": "مشہور شہر"
@@ -89,6 +92,8 @@
     "placeholder": "سوال پوچھیں...",
     "send": "بھیجیں",
     "todayReflection": "آج کا تفکر",
+    "stalled": "جواب توقع سے زیادہ وقت لے رہا ہے۔ دوبارہ کوشش کریں۔",
+    "dismiss": "بند کریں",
     "quickPrompts": {
       "quran": "قرآنی آیت",
       "dua": "روزانہ دعا",
