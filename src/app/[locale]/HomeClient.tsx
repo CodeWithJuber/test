@@ -3,8 +3,19 @@
 import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import {
-  Loader2, AlertCircle, RefreshCw, MapPin, Navigation, Settings,
-  Calendar, Compass, Sparkles, Star, X, ChevronRight, Clock
+  Loader2,
+  AlertCircle,
+  RefreshCw,
+  MapPin,
+  Navigation,
+  Settings,
+  Calendar,
+  Compass,
+  MessageCircle,
+  Star,
+  X,
+  ChevronRight,
+  Clock,
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -357,7 +368,7 @@ export function HomeClient({ locale }: HomeClientProps) {
           { id: 'qibla', icon: Compass, label: t('tabs.qibla') },
           { id: 'calendar', icon: Calendar, label: t('tabs.calendar') },
           { id: 'names', icon: Star, label: t('tabs.names') },
-          { id: 'chat', icon: Sparkles, label: t('tabs.ai') },
+          { id: 'chat', icon: MessageCircle, label: t('tabs.ai') },
         ].map((tab) => (
           <button
             key={tab.id}
