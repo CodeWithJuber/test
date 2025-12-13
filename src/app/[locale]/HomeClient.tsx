@@ -3,20 +3,20 @@
 import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import {
-  Loader2,
   AlertCircle,
-  RefreshCw,
-  MapPin,
-  Navigation,
-  Settings,
   Calendar,
-  Compass,
-  Sparkles,
-  MessageCircle,
-  Star,
-  X,
   ChevronRight,
   Clock,
+  Compass,
+  Loader2,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  RefreshCw,
+  Settings,
+  Sparkles,
+  Star,
+  X,
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
