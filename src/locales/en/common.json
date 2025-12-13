@@ -4,6 +4,12 @@
     "tagline": "Your Daily Spiritual Companion",
     "description": "Global Islamic prayer times with AI-powered spiritual guidance"
   },
+  "header": {
+    "language": "Language",
+    "preferences": "Preferences",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
   "welcome": {
     "subtitle": "Your complete Islamic companion for prayer times, Qibla direction, and spiritual guidance",
     "setLocation": "Set Your Location",
@@ -85,6 +91,21 @@
     "ar": "العربية",
     "ur": "اردو",
     "hi": "हिन्दी"
+  },
+  "menu": {
+    "quickActions": "Quick actions",
+    "location": "Location",
+    "settings": "Settings",
+    "calculation": "Calculation Method",
+    "help": "About & Help",
+    "close": "Close"
+  },
+  "help": {
+    "title": "About DeenSphere",
+    "description": "Discover how DeenSphere keeps prayer times, Qibla guidance, and daily reflections close at hand on mobile.",
+    "supportTitle": "Need help?",
+    "supportCopy": "Visit the help section for tips or reach out to your local community for support and feedback.",
+    "close": "Close"
   },
   "ai": {
     "title": "Spiritual Companion",

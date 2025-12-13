@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import {
   Loader2, AlertCircle, RefreshCw, MapPin, Navigation, Settings,
-  Calendar, Compass, MessageCircle, Star, X, ChevronRight, Clock
+  Calendar, Compass, MessageCircle, Star, X, ChevronRight, Clock, Info
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -70,10 +70,22 @@ export function HomeClient({ locale }: HomeClientProps) {
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [activeTab, setActiveTab] = useState<'prayers' | 'qibla' | 'calendar' | 'names' | 'chat'>('prayers');
   const [localTime, setLocalTime] = useState('');
+  const [settingsFocus, setSettingsFocus] = useState<'calculation' | null>(null);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const openSettingsPanel = (focus: 'calculation' | null = null) => {
+    setSettingsFocus(focus);
+    setIsSettingsOpen(true);
+  };
+
+  const closeSettingsPanel = () => {
+    setIsSettingsOpen(false);
+    setSettingsFocus(null);
+  };
 
   // Keep local time in sync for the detected timezone
   useEffect(() => {
@@ -379,7 +391,13 @@ export function HomeClient({ locale }: HomeClientProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-50 dark:bg-surface-950">
-      <Header locale={locale} onSettingsClick={() => setIsSettingsOpen(true)} />
+      <Header
+        locale={locale}
+        onSettingsClick={() => openSettingsPanel(null)}
+        onOpenLocation={() => setShowLocationModal(true)}
+        onOpenCalculationMethod={() => openSettingsPanel('calculation')}
+        onOpenHelp={() => setIsHelpOpen(true)}
+      />
 
       <main className="flex-1 pb-20 lg:pb-0">
         {/* Hero Section with Location & Date */}
@@ -599,9 +617,56 @@ export function HomeClient({ locale }: HomeClientProps) {
       <SettingsPanel
         locale={locale}
         isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
+        onClose={closeSettingsPanel}
         onSettingsChange={handleSettingsChange}
+        focusSection={settingsFocus}
       />
+
+      {isHelpOpen && (
+        <>
+          <div
+            className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
+            onClick={() => setIsHelpOpen(false)}
+          />
+          <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+            <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-surface-900">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Info className="h-5 w-5 text-primary-500" />
+                  <h2 className="text-lg font-semibold text-surface-900 dark:text-white">
+                    {t('help.title')}
+                  </h2>
+                </div>
+                <button
+                  onClick={() => setIsHelpOpen(false)}
+                  className="btn-ghost btn-icon"
+                  aria-label={t('help.close')}
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <p className="mt-3 text-sm leading-relaxed text-surface-600 dark:text-surface-300">
+                {t('help.description')}
+              </p>
+
+              <div className="mt-4 rounded-xl bg-surface-50 p-4 text-sm text-surface-700 shadow-inner dark:bg-surface-800 dark:text-surface-200">
+                <p className="font-semibold">{t('help.supportTitle')}</p>
+                <p className="mt-1 leading-relaxed">{t('help.supportCopy')}</p>
+              </div>
+
+              <div className="mt-5 flex justify-end gap-2">
+                <button
+                  onClick={() => setIsHelpOpen(false)}
+                  className="btn-ghost"
+                >
+                  {t('help.close')}
+                </button>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
