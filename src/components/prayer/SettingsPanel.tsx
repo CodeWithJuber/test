@@ -15,6 +15,7 @@ import {
   type StoredCalculationSettings,
 } from '@/lib/storage';
 import { cn } from '@/lib/utils';
+import { NotificationSettings } from './NotificationSettings';
 
 interface SettingsPanelProps {
   locale: string;
@@ -231,6 +232,24 @@ export function SettingsPanel({
                 <div className="absolute start-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5 dark:bg-surface-200" />
               </div>
             </label>
+          </div>
+
+          {/* Notification Preferences */}
+          <div className="space-y-3 rounded-2xl border border-surface-200 bg-surface-50 p-4 dark:border-surface-700 dark:bg-surface-800/60">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-surface-800 dark:text-white">
+                  {t('notifications.title')}
+                </p>
+                <p className="text-xs text-surface-500 dark:text-surface-400">
+                  {t('notifications.manageFromSettings')}
+                </p>
+              </div>
+              <span className="rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700 dark:bg-primary-900/30 dark:text-primary-300">
+                {t('notifications.beta')}
+              </span>
+            </div>
+            <NotificationSettings locale={locale} variant="panel" />
           </div>
         </div>
 
