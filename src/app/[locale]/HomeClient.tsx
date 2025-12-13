@@ -4,12 +4,11 @@ import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import {
   Loader2, AlertCircle, RefreshCw, MapPin, Settings,
-  Calendar, Compass, MessageCircle, Star, X, ChevronRight, Clock
+  Calendar, Compass, MessageCircle, Star, X, ChevronRight, Clock, Info
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { PrayerCard } from '@/components/prayer/PrayerCard';
-import { PrayerCardSkeleton } from '@/components/prayer/PrayerCardSkeleton';
 import { QiblaCompass } from '@/components/prayer/QiblaCompass';
 import { LocationSearch } from '@/components/prayer/LocationSearch';
 import { SettingsPanel } from '@/components/prayer/SettingsPanel';
@@ -30,6 +29,7 @@ import {
 } from '@/lib/storage';
 import { cn, formatTimeRemaining } from '@/lib/utils';
 import { CalendarSkeleton, ChatSkeleton, HeroSkeleton, PrayerCardSkeleton } from '@/components/loading/Skeletons';
+import { type LocationSelection } from '@/types/location';
 
 // Dynamically import ChatInterface
 const ChatInterface = dynamic(
@@ -244,13 +244,13 @@ export function HomeClient({ locale }: HomeClientProps) {
     setIsLoadingLocation(false);
   }, [handleLocationSelect, t]);
 
-  const handleCitySelect = useCallback(async (city: LocationResult) => {
+  const handleCitySelect = useCallback(async (city: LocationSelection | LocationResult) => {
     await handleLocationSelect({
       latitude: city.latitude,
       longitude: city.longitude,
       city: city.city,
       country: city.country,
-      countryCode: city.countryCode,
+      countryCode: city.countryCode ?? '',
     });
   }, [handleLocationSelect]);
 
@@ -312,6 +312,8 @@ export function HomeClient({ locale }: HomeClientProps) {
         location={location}
         onLocationClick={() => setShowLocationModal(true)}
         onSettingsClick={() => setIsSettingsOpen(true)}
+        onOpenCalculationMethod={() => openSettingsPanel('calculation')}
+        onOpenHelp={() => setIsHelpOpen(true)}
       />
 
       <main className="flex-1 overflow-x-hidden pb-20 lg:pb-0">
