@@ -29,17 +29,18 @@ import {
   type StoredCalculationSettings,
 } from '@/lib/storage';
 import { cn, formatTimeRemaining } from '@/lib/utils';
+import { CalendarSkeleton, ChatSkeleton, HeroSkeleton, PrayerCardSkeleton } from '@/components/loading/Skeletons';
 
 // Dynamically import ChatInterface
 const ChatInterface = dynamic(
   () => import('@/components/ai/ChatInterface').then((mod) => mod.ChatInterface),
-  { loading: () => <div className="card h-[400px] flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-primary-500" /></div>, ssr: false }
+  { loading: () => <ChatSkeleton />, ssr: false }
 );
 
 // Dynamically import HijriCalendar
 const HijriCalendar = dynamic(
   () => import('@/components/islamic/HijriCalendar').then((mod) => mod.HijriCalendar),
-  { loading: () => <div className="card h-[300px] flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-primary-500" /></div>, ssr: false }
+  { loading: () => <CalendarSkeleton />, ssr: false }
 );
 
 const prayerLabelKeys: Record<string, string> = {
@@ -115,8 +116,9 @@ export function HomeClient({ locale }: HomeClientProps) {
           school: calcSettings.school,
           highLatitudeMethod: calcSettings.highLatitude,
         });
-        if (result) setPrayerData(result);
-        else setError(t('errors.prayerTimesFailed'));
+        if (result) {
+          setPrayerData(result);
+        } else setError(t('errors.prayerTimesFailed'));
       } catch (err) {
         console.error('Prayer times error:', err);
         setError(t('errors.prayerTimesFailed'));
@@ -276,8 +278,8 @@ export function HomeClient({ locale }: HomeClientProps) {
 
   // Bottom Navigation for Mobile - Fixed at bottom, no scrolling
   const BottomNav = () => (
-    <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-surface-900 border-t border-surface-200 dark:border-surface-800 lg:hidden z-40">
-      <div className="flex justify-around items-center h-16 px-1 max-w-lg mx-auto">
+      <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-surface-900 border-t border-surface-200 dark:border-surface-800 lg:hidden z-40">
+      <div className="flex justify-around items-center h-16 px-2 max-w-lg mx-auto">
         {[
           { id: 'prayers', icon: Clock, label: t('tabs.prayers') },
           { id: 'qibla', icon: Compass, label: t('tabs.qibla') },
@@ -345,6 +347,27 @@ export function HomeClient({ locale }: HomeClientProps) {
                     <p className="text-xs text-white/70">{t('labels.qibla')}</p>
                     <p className="text-sm font-semibold">{Math.round(qiblaDirection)}°</p>
                   </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-white/80 flex items-center gap-2">
+                  <span className="inline-flex h-3 w-3 rounded-full bg-emerald-300 animate-pulse" aria-hidden />
+                  {t('labels.nextPrayer')}: {t(prayerLabelKeys[prayerData.nextPrayer] || prayerData.nextPrayer)}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => setShowLocationModal(true)}
+                    className="btn-primary min-h-[44px] px-4"
+                  >
+                    {t('welcome.setLocation')}
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('prayers')}
+                    className="btn-secondary min-h-[44px] px-4"
+                  >
+                    {t('labels.nextPrayer')}
+                  </button>
                 </div>
               </div>
 
