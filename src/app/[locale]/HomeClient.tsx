@@ -11,6 +11,7 @@ import {
   Settings,
   Calendar,
   Compass,
+  Sparkles,
   MessageCircle,
   Star,
   X,
@@ -557,6 +558,7 @@ export function HomeClient({ locale }: HomeClientProps) {
                 <h2 className="mb-4 text-xl font-semibold text-surface-900 dark:text-white flex items-center gap-2">
                   <MessageCircle className="h-5 w-5 text-emerald-500" />
                   {t('ai.title')}
+                  <Sparkles className="h-4 w-4 text-amber-500 drop-shadow-sm" aria-hidden />
                 </h2>
                 <ChatInterface locale={locale} />
               </div>
