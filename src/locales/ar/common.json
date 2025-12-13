@@ -43,7 +43,9 @@
     "gregorianDate": "التاريخ الميلادي",
     "qibla": "اتجاه القبلة",
     "qiblaCompass": "بوصلة القبلة",
-    "degrees": "درجة"
+    "degrees": "درجة",
+    "localTime": "الوقت المحلي",
+    "method": "طريقة الحساب"
   },
   "location": {
     "title": "الموقع",
