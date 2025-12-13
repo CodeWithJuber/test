@@ -56,6 +56,7 @@
     "noResults": "\"{{query}}\" के लिए कोई शहर नहीं मिला",
     "tryDifferentSearch": "दूसरी वर्तनी आज़माएँ या पास के शहर खोजें",
     "permissionDenied": "जगह की इजाज़त नहीं मिली",
+    "enableLocationHelp": "Enable location in your browser settings to auto-detect, or search manually.",
     "changeLocation": "जगह बदलें",
     "topCities": "मशहूर शहर"
   },

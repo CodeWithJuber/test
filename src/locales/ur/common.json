@@ -56,6 +56,7 @@
     "noResults": "\"{{query}}\" کے لیے کوئی شہر نہیں ملا",
     "tryDifferentSearch": "مختلف املا آزمائیں یا قریب کے شہر تلاش کریں",
     "permissionDenied": "مقام کی اجازت مسترد",
+    "enableLocationHelp": "Enable location in your browser settings to auto-detect, or search manually.",
     "changeLocation": "مقام تبدیل کریں",
     "topCities": "مشہور شہر"
   },

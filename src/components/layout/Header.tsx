@@ -12,14 +12,17 @@ import {
   Menu,
   X,
   ChevronDown,
+  MapPin,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslations } from '@/hooks/use-translations';
-import { setStoredLocale } from '@/lib/storage';
+import { setStoredLocale, type StoredLocation } from '@/lib/storage';
 
 interface HeaderProps {
   locale: string;
   onSettingsClick: () => void;
+  location?: StoredLocation | null;
+  onLocationClick: () => void;
 }
 
 const localeNames: Record<string, string> = {
@@ -29,7 +32,7 @@ const localeNames: Record<string, string> = {
   hi: 'हिन्दी',
 };
 
-export function Header({ locale, onSettingsClick }: HeaderProps) {
+export function Header({ locale, onSettingsClick, location, onLocationClick }: HeaderProps) {
   const { t } = useTranslations(locale);
   const { theme, setTheme, resolvedTheme } = useTheme();
   const router = useRouter();
@@ -97,6 +100,23 @@ export function Header({ locale, onSettingsClick }: HeaderProps) {
 
           {/* Desktop Navigation */}
           <div className="hidden items-center gap-2 md:flex">
+            <button
+              onClick={onLocationClick}
+              className="flex items-center gap-3 rounded-xl border border-surface-200 bg-white px-3 py-2 text-left transition-colors hover:border-primary-100 hover:bg-primary-50 dark:border-surface-700 dark:bg-surface-800"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-200">
+                <MapPin className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium uppercase tracking-wide text-surface-500 dark:text-surface-400">
+                  {t('location.title')}
+                </p>
+                <p className="truncate text-sm font-semibold text-surface-900 dark:text-white">
+                  {location ? `${location.city}, ${location.country}` : t('location.changeLocation')}
+                </p>
+              </div>
+            </button>
+
             {/* Language Selector */}
             <div className="relative">
               <button
@@ -178,6 +198,27 @@ export function Header({ locale, onSettingsClick }: HeaderProps) {
         {isMobileMenuOpen && (
           <div className="border-t border-surface-200 py-4 dark:border-surface-700 md:hidden">
             <div className="space-y-2">
+              <button
+                onClick={() => {
+                  onLocationClick();
+                  setIsMobileMenuOpen(false);
+                }}
+                className="flex w-full items-center gap-3 rounded-xl border border-surface-200 bg-white px-3 py-3 text-left shadow-sm transition-colors hover:border-primary-100 hover:bg-primary-50 dark:border-surface-700 dark:bg-surface-800"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-200">
+                  <MapPin className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-surface-500 dark:text-surface-400">
+                    {t('location.title')}
+                  </p>
+                  <p className="truncate text-sm font-semibold text-surface-900 dark:text-white">
+                    {location ? `${location.city}, ${location.country}` : t('location.changeLocation')}
+                  </p>
+                  <p className="text-[11px] text-surface-500 dark:text-surface-400">{t('location.useCurrentLocation')}</p>
+                </div>
+              </button>
+
               {/* Language Options */}
               <div className="px-2">
                 <p className="mb-2 text-xs font-medium uppercase text-surface-500">
