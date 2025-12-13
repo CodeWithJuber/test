@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Sparkles, RefreshCw, Loader2 } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import { getStoredReflection, setStoredReflection } from '@/lib/storage';
@@ -22,7 +22,7 @@ export function DailyReflection({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchReflection = async (force = false) => {
+  const fetchReflection = useCallback(async (force = false) => {
     // Check cache first (unless forced)
     if (!force) {
       const cached = getStoredReflection(locale);
@@ -66,11 +66,11 @@ export function DailyReflection({
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [locale, nextPrayer]);
 
   useEffect(() => {
     fetchReflection();
-  }, [locale, nextPrayer]);
+  }, [fetchReflection]);
 
   return (
     <div

@@ -36,6 +36,15 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string {
   return typeof current === 'string' ? current : path;
 }
 
+function interpolate(value: string, params?: Record<string, string | number>) {
+  if (!params) return value;
+
+  return value.replace(/{{\s*(\w+)\s*}}/g, (match, key) => {
+    const replacement = params[key];
+    return replacement !== undefined ? String(replacement) : match;
+  });
+}
+
 /**
  * Hook for accessing translations
  */
@@ -44,9 +53,21 @@ export function useTranslations(locale: string) {
   const t = translations[currentLocale];
 
   const translate = useCallback(
-    (key: string, fallback?: string): string => {
+    (
+      key: string,
+      paramsOrFallback?: Record<string, string | number> | string,
+      fallback?: string
+    ): string => {
+      const params =
+        paramsOrFallback && typeof paramsOrFallback !== 'string'
+          ? paramsOrFallback
+          : undefined;
+      const fallbackText =
+        typeof paramsOrFallback === 'string' ? paramsOrFallback : fallback;
+
       const value = getNestedValue(t as unknown as Record<string, unknown>, key);
-      return value !== key ? value : fallback || key;
+      const resolved = value !== key ? value : fallbackText || key;
+      return interpolate(resolved, params);
     },
     [t]
   );
@@ -72,8 +93,20 @@ export function getTranslations(locale: string): Translations {
 export function createTranslator(locale: string) {
   const t = getTranslations(locale);
 
-  return (key: string, fallback?: string): string => {
+  return (
+    key: string,
+    paramsOrFallback?: Record<string, string | number> | string,
+    fallback?: string
+  ): string => {
+    const params =
+      paramsOrFallback && typeof paramsOrFallback !== 'string'
+        ? paramsOrFallback
+        : undefined;
+    const fallbackText =
+      typeof paramsOrFallback === 'string' ? paramsOrFallback : fallback;
+
     const value = getNestedValue(t as unknown as Record<string, unknown>, key);
-    return value !== key ? value : fallback || key;
+    const resolved = value !== key ? value : fallbackText || key;
+    return interpolate(resolved, params);
   };
 }

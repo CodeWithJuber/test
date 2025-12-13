@@ -51,6 +51,8 @@ export function LocationSearch({
       setResults([]);
       setIsSearching(false);
     }
+
+    return () => debouncedSearch.cancel();
   }, [query, debouncedSearch]);
 
   // Close dropdown when clicking outside

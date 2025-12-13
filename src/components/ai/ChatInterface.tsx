@@ -139,6 +139,15 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
   };
 
   useEffect(() => {
+    return () => {
+      if (stallTimer.current) {
+        clearTimeout(stallTimer.current);
+        stallTimer.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     scrollToBottom();
   }, [messages, isLoading, isStalled]);
 
