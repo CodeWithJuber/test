@@ -57,26 +57,27 @@ function FormattedResponse({ content }: { content: string }) {
     let bullets: string[] = [];
 
     const formatLine = (line: string) => {
-      const arabicMatches = line.match(arabicPattern);
-      const isArabicLine = arabicMatches && arabicMatches.join('').length > line.length * 0.5;
+      const trimmed = line.trim();
+      const arabicMatches = trimmed.match(arabicPattern);
+      const isArabicLine = arabicMatches && arabicMatches.join('').length > trimmed.length * 0.5;
 
       const isTransliteration =
-        /^[A-Za-z\s\-'`āīūēōĀĪŪĒŌ.,!?]+$/.test(line.trim()) && line.includes("'") && line.length > 20;
+        /^[A-Za-z\s\-'`āīūēōĀĪŪĒŌ.,!?]+$/.test(trimmed) && trimmed.includes("'") && trimmed.length > 20;
 
-      const isHeader = /^(##?\s+|Arabic:|Translation:|Transliteration:|Meaning:|When to recite:|Source:|Reference:|Hadith:|Quran:|Dua:)/.test(
-        line
+      const isHeader = /^(?:#{1,2}\s+|Arabic:|Translation:|Transliteration:|Meaning:|When to recite:|Source:|Reference:|Hadith:|Quran:|Dua:)$/i.test(
+        trimmed
       );
 
       if (isArabicLine) {
-        return `<div class="font-arabic text-lg leading-loose text-right">${line}</div>`;
+        return `<div class="font-arabic text-lg leading-loose text-right">${trimmed}</div>`;
       }
 
       if (isTransliteration) {
-        return `<em class="text-surface-600 dark:text-surface-400">${line}</em>`;
+        return `<em class="text-surface-600 dark:text-surface-400">${trimmed}</em>`;
       }
 
       if (isHeader) {
-        const headerText = line.replace(/^##?\s+/, '').replace(/:$/, '');
+        const headerText = trimmed.replace(/^#{1,2}\s+/, '').replace(/:$/, '');
         return `<strong class="text-emerald-700 dark:text-emerald-400">${headerText}:</strong>`;
       }
 
