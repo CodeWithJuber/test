@@ -63,7 +63,7 @@ function FormattedResponse({ content }: { content: string }) {
       const isTransliteration =
         /^[A-Za-z\s\-'`āīūēōĀĪŪĒŌ.,!?]+$/.test(line.trim()) && line.includes("'") && line.length > 20;
 
-      const isHeader = /^(##?\s+|Arabic:|Translation:|Transliteration:|Meaning:|When to recite:|Source:|Reference:|Hadith:|Quran:|Dua:|)/.test(
+      const isHeader = /^(##?\s+|Arabic:|Translation:|Transliteration:|Meaning:|When to recite:|Source:|Reference:|Hadith:|Quran:|Dua:)/.test(
         line
       );
 
