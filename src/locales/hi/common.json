@@ -57,7 +57,8 @@
     "tryDifferentSearch": "दूसरी वर्तनी आज़माएँ या पास के शहर खोजें",
     "permissionDenied": "जगह की इजाज़त नहीं मिली",
     "changeLocation": "जगह बदलें",
-    "topCities": "मशहूर शहर"
+    "topCities": "मशहूर शहर",
+    "searchError": "अभी स्थान खोजने में समस्या हुई।"
   },
   "settings": {
     "title": "सेटिंग्स",

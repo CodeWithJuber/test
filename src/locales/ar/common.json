@@ -57,7 +57,8 @@
     "tryDifferentSearch": "جرّب تهجئة مختلفة أو ابحث عن مدينة قريبة",
     "permissionDenied": "تم رفض إذن الموقع",
     "changeLocation": "تغيير الموقع",
-    "topCities": "المدن الشائعة"
+    "topCities": "المدن الشائعة",
+    "searchError": "تعذر البحث عن المواقع الآن."
   },
   "settings": {
     "title": "الإعدادات",

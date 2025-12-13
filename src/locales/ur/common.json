@@ -57,7 +57,8 @@
     "tryDifferentSearch": "مختلف املا آزمائیں یا قریب کے شہر تلاش کریں",
     "permissionDenied": "مقام کی اجازت مسترد",
     "changeLocation": "مقام تبدیل کریں",
-    "topCities": "مشہور شہر"
+    "topCities": "مشہور شہر",
+    "searchError": "اس وقت مقامات تلاش نہیں ہو سکے۔"
   },
   "settings": {
     "title": "ترتیبات",

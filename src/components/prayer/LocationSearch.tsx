@@ -1,16 +1,18 @@
 'use client';
 
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { Search, MapPin, Loader2, X, AlertCircle } from 'lucide-react';
+import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
+import { Search, MapPin, Loader2, X, AlertCircle, RefreshCw } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
-import { searchCities, type City } from '@/constants/cities';
+import { TOP_CITIES, type City } from '@/constants/cities';
 import { cn, debounce } from '@/lib/utils';
+import { searchCities, type GeoSearchResult } from '@/lib/locationService';
+import { type LocationSelection } from '@/types/location';
 
 interface LocationSearchProps {
   locale: string;
   currentCity?: string;
   currentCountry?: string;
-  onSelectCity: (city: City) => void;
+  onSelectCity: (location: LocationSelection) => void;
   onUseCurrentLocation: () => void;
   isLoadingLocation?: boolean;
   className?: string;
@@ -27,30 +29,45 @@ export function LocationSearch({
 }: LocationSearchProps) {
   const { t } = useTranslations(locale);
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<City[]>([]);
+  const [results, setResults] = useState<GeoSearchResult[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [isSearching, setIsSearching] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [searchError, setSearchError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Debounced search
-  const debouncedSearch = useCallback(
-    debounce((searchQuery: string) => {
-      const cities = searchCities(searchQuery);
-      setResults(cities);
-      setIsSearching(false);
-    }, 200),
-    []
+  const handleSearch = useCallback(
+    async (searchQuery: string) => {
+      const trimmed = searchQuery.trim();
+
+      if (trimmed.length < 2) {
+        setResults([]);
+        setStatus('idle');
+        setSearchError(null);
+        return;
+      }
+
+      setStatus('loading');
+      setSearchError(null);
+
+      try {
+        const cities = await searchCities(trimmed, locale);
+        setResults(cities);
+        setStatus('success');
+      } catch (error) {
+        console.error('Location search failed', error);
+        setStatus('error');
+        setSearchError(t('location.searchError'));
+      }
+    },
+    [locale, t]
   );
 
+  const debouncedSearch = useMemo(() => debounce(handleSearch, 300), [handleSearch]);
+
   useEffect(() => {
-    if (query.length >= 2) {
-      setIsSearching(true);
-      debouncedSearch(query);
-    } else {
-      setResults([]);
-      setIsSearching(false);
-    }
+    debouncedSearch(query);
 
     return () => debouncedSearch.cancel();
   }, [query, debouncedSearch]);
@@ -70,10 +87,30 @@ export function LocationSearch({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSelectCity = (city: City) => {
-    onSelectCity(city);
-    setQuery('');
-    setResults([]);
+  const handleSelectCity = (city: GeoSearchResult) => {
+    const selectedCity = city.city || city.name;
+
+    if (!selectedCity) return;
+
+    onSelectCity({
+      latitude: city.lat,
+      longitude: city.lon,
+      city: selectedCity,
+      country: city.country || city.state || selectedCity,
+      countryCode: city.countryCode,
+      displayName: city.displayName,
+    });
+    setIsOpen(false);
+  };
+
+  const handleSelectPopularCity = (city: City) => {
+    onSelectCity({
+      latitude: city.lat,
+      longitude: city.lng,
+      city: city.n,
+      country: city.c,
+      countryCode: city.countryCode,
+    });
     setIsOpen(false);
   };
 
@@ -127,6 +164,9 @@ export function LocationSearch({
               autoFocus
               aria-label={t('location.search')}
             />
+            {status === 'loading' && (
+              <Loader2 className="absolute end-6 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-primary-500" />
+            )}
             {query && (
               <button
                 onClick={() => setQuery('')}
@@ -156,49 +196,94 @@ export function LocationSearch({
           </div>
 
           {/* Search Results */}
-          {results.length > 0 && (
-            <div className="max-h-60 overflow-y-auto border-t border-surface-100 p-2 dark:border-surface-700">
-              {results.map((city) => (
-                <button
-                  key={city.id}
-                  onClick={() => handleSelectCity(city)}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start transition-colors hover:bg-surface-100 dark:hover:bg-surface-700"
-                >
-                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-surface-100 text-xs font-semibold text-surface-500 dark:bg-surface-700 dark:text-surface-400">
-                    {city.countryCode}
+          {query.length >= 2 && (
+            <div className="border-t border-surface-100 dark:border-surface-700">
+              {results.length > 0 && status !== 'error' && (
+                <div className="max-h-60 overflow-y-auto p-2">
+                  {results.map((city) => (
+                    <button
+                      key={city.placeId}
+                      onClick={() => handleSelectCity(city)}
+                      className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start transition-colors hover:bg-surface-100 dark:hover:bg-surface-700"
+                    >
+                      <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-surface-100 text-xs font-semibold text-surface-500 dark:bg-surface-700 dark:text-surface-400">
+                        {(city.countryCode || city.country || city.name || '?').toString().toUpperCase().slice(0, 2)}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium text-surface-900 dark:text-white">
+                          {city.name}
+                        </p>
+                        <p className="truncate text-sm text-surface-500 dark:text-surface-400">
+                          {[city.city, city.state, city.country]
+                            .filter(Boolean)
+                            .join(', ')}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="p-4 text-center">
+                {status === 'loading' && (
+                  <div className="flex items-center justify-center gap-2 text-sm text-surface-500 dark:text-surface-400">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>{t('location.searching')}</span>
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-surface-900 dark:text-white">
-                      {city.n}
-                    </p>
-                    <p className="truncate text-sm text-surface-500 dark:text-surface-400">
-                      {city.c}
+                )}
+
+                {status === 'success' && results.length === 0 && (
+                  <div className="flex flex-col items-center gap-2 text-surface-500 dark:text-surface-400">
+                    <AlertCircle className="h-5 w-5 text-amber-500" />
+                    <p className="text-sm">{t('location.noResults', { query })}</p>
+                    <p className="text-xs text-surface-400 dark:text-surface-500">
+                      {t('location.tryDifferentSearch')}
                     </p>
                   </div>
-                </button>
-              ))}
+                )}
+
+                {status === 'error' && (
+                  <div className="flex flex-col items-center gap-3 text-center text-surface-500 dark:text-surface-400">
+                    <AlertCircle className="h-5 w-5 text-red-500" />
+                    <p className="text-sm text-red-600 dark:text-red-400">
+                      {searchError || t('errors.locationFailed')}
+                    </p>
+                    <button
+                      onClick={() => handleSearch(query)}
+                      className="inline-flex items-center gap-2 rounded-lg bg-primary-50 px-3 py-2 text-sm font-medium text-primary-700 transition-colors hover:bg-primary-100 dark:bg-primary-900/30 dark:text-primary-200 dark:hover:bg-primary-900/50"
+                    >
+                      <RefreshCw className="h-4 w-4" />
+                      {t('errors.tryAgain')}
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
-          {/* Status states */}
-          {query.length >= 2 && (
-            <div className="border-t border-surface-100 p-4 text-center dark:border-surface-700">
-              {isSearching && (
-                <div className="flex items-center justify-center gap-2 text-sm text-surface-500 dark:text-surface-400">
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>{t('location.searching')}</span>
-                </div>
-              )}
-
-              {!isSearching && results.length === 0 && (
-                <div className="flex flex-col items-center gap-2 text-surface-500 dark:text-surface-400">
-                  <AlertCircle className="h-5 w-5 text-amber-500" />
-                  <p className="text-sm">{t('location.noResults', { query })}</p>
-                  <p className="text-xs text-surface-400 dark:text-surface-500">
-                    {t('location.tryDifferentSearch')}
-                  </p>
-                </div>
-              )}
+          {/* Popular cities as quick shortcuts */}
+          {query.length < 2 && (
+            <div className="border-t border-surface-100 p-3 dark:border-surface-700">
+              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-surface-500 dark:text-surface-400">
+                {t('location.topCities')}
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {TOP_CITIES.slice(0, 8).map((city) => (
+                  <button
+                    key={city.id}
+                    onClick={() => handleSelectPopularCity(city)}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-start transition-colors hover:bg-surface-100 dark:hover:bg-surface-700"
+                  >
+                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-surface-100 text-xs font-semibold text-surface-500 dark:bg-surface-700 dark:text-surface-400">
+                      {city.countryCode}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-surface-900 dark:text-white">{city.n}</p>
+                      <p className="truncate text-sm text-surface-500 dark:text-surface-400">{city.c}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </div>

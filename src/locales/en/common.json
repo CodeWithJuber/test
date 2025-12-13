@@ -57,7 +57,8 @@
     "tryDifferentSearch": "Try another spelling or search nearby cities",
     "permissionDenied": "Location permission denied",
     "changeLocation": "Change Location",
-    "topCities": "Popular Cities"
+    "topCities": "Popular Cities",
+    "searchError": "Unable to search locations right now."
   },
   "settings": {
     "title": "Settings",

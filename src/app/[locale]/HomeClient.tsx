@@ -26,8 +26,8 @@ import {
   type StoredLocation,
   type StoredCalculationSettings,
 } from '@/lib/storage';
-import { type City } from '@/constants/cities';
 import { cn, formatTimeRemaining } from '@/lib/utils';
+import { type LocationSelection } from '@/types/location';
 
 // Dynamically import ChatInterface
 const ChatInterface = dynamic(
@@ -230,13 +230,15 @@ export function HomeClient({ locale }: HomeClientProps) {
     setIsLoadingLocation(false);
   }, [handleLocationSelect, t]);
 
-  const handleCitySelect = useCallback(async (city: City) => {
+  const handleCitySelect = useCallback(async (city: LocationSelection) => {
     await handleLocationSelect({
-      latitude: city.lat,
-      longitude: city.lng,
-      city: city.n,
-      country: city.c,
-      countryCode: city.countryCode,
+      latitude: city.latitude,
+      longitude: city.longitude,
+      city: city.city,
+      country: city.country,
+      countryCode:
+        city.countryCode ||
+        (city.country ? city.country.slice(0, 2).toUpperCase() : ''),
     });
   }, [handleLocationSelect]);
 

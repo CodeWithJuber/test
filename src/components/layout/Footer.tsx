@@ -2,11 +2,12 @@
 
 import { MapPin } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
-import { getFeaturedCities, type City } from '@/constants/cities';
+import { getFeaturedCities } from '@/constants/cities';
+import { type LocationSelection } from '@/types/location';
 
 interface FooterProps {
   locale: string;
-  onCitySelect: (city: City) => void;
+  onCitySelect: (city: LocationSelection) => void;
 }
 
 export function Footer({ locale, onCitySelect }: FooterProps) {
@@ -26,7 +27,15 @@ export function Footer({ locale, onCitySelect }: FooterProps) {
             {featuredCities.map((city) => (
               <button
                 key={city.id}
-                onClick={() => onCitySelect(city)}
+                onClick={() =>
+                  onCitySelect({
+                    latitude: city.lat,
+                    longitude: city.lng,
+                    city: city.n,
+                    country: city.c,
+                    countryCode: city.countryCode,
+                  })
+                }
                 className="group text-start text-sm text-surface-600 transition-colors hover:text-primary-600 dark:text-surface-400 dark:hover:text-primary-400"
               >
                 <span className="border-b border-transparent group-hover:border-primary-500">
