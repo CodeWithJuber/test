@@ -52,7 +52,10 @@ function FormattedResponse({ content }: { content: string }) {
     // Pattern for Hadith references
     const hadithRefPattern = /\((?:Sahih\s+)?(?:Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah|Nasa'i|Muwatta)[^)]*\)/gi;
 
-    const lines = text.split('\n');
+    // Normalize lines and drop any accidental merge markers that could slip into the payload
+    const lines = text
+      .split('\n')
+      .map((line) => line.replace(/^(<{7}|={7}|>{7}).*/, '').trimEnd());
     const blocks: React.ReactNode[] = [];
     let bullets: string[] = [];
 
@@ -121,6 +124,19 @@ function FormattedResponse({ content }: { content: string }) {
     lines.forEach((line, lineIndex) => {
       const trimmed = line.trim();
 
+      if (!trimmed) {
+        blocks.push(<div key={`space-${lineIndex}`} className="h-2" />);
+        return;
+      }
+
+      // Skip any leftover merge markers entirely
+      if (/^(<{7}|={7}|>{7})/.test(trimmed)) {
+        if (bullets.length) {
+          flushBullets(lineIndex);
+        }
+        return;
+      }
+
       if (trimmed.startsWith('-') || trimmed.startsWith('•')) {
         bullets.push(trimmed.replace(/^[-•]\s*/, ''));
         return;
@@ -143,11 +159,6 @@ function FormattedResponse({ content }: { content: string }) {
             </p>
           </div>
         );
-        return;
-      }
-
-      if (trimmed === '') {
-        blocks.push(<div key={lineIndex} className="h-2" />);
         return;
       }
 
