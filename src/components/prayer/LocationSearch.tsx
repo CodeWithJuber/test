@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { Search, MapPin, Loader2, X, AlertCircle } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import { searchCities, type City } from '@/constants/cities';
@@ -34,12 +34,13 @@ export function LocationSearch({
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Debounced search
-  const debouncedSearch = useCallback(
-    debounce((searchQuery: string) => {
-      const cities = searchCities(searchQuery);
-      setResults(cities);
-      setIsSearching(false);
-    }, 200),
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((searchQuery: string) => {
+        const cities = searchCities(searchQuery);
+        setResults(cities);
+        setIsSearching(false);
+      }, 200),
     []
   );
 

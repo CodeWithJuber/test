@@ -57,7 +57,8 @@
     "tryDifferentSearch": "مختلف املا آزمائیں یا قریب کے شہر تلاش کریں",
     "permissionDenied": "مقام کی اجازت مسترد",
     "changeLocation": "مقام تبدیل کریں",
-    "topCities": "مشہور شہر"
+    "topCities": "مشہور شہر",
+    "current": "موجودہ"
   },
   "settings": {
     "title": "ترتیبات",
@@ -92,6 +93,7 @@
     "placeholder": "سوال پوچھیں...",
     "send": "بھیجیں",
     "todayReflection": "آج کا تفکر",
+    "refresh": "تفکر تازہ کریں",
     "stalled": "جواب توقع سے زیادہ وقت لے رہا ہے۔ دوبارہ کوشش کریں۔",
     "dismiss": "بند کریں",
     "quickPrompts": {
@@ -107,12 +109,17 @@
   },
   "footer": {
     "madeWith": "ایمان اور محبت سے بنایا گیا",
-    "topCities": "مشہور شہر"
+    "topCities": "مشہور شہر",
+    "copyright": "© {{year}} {{app}}۔ جملہ حقوق محفوظ ہیں۔"
   },
   "errors": {
     "locationFailed": "مقام حاصل کرنے میں ناکام",
     "prayerTimesFailed": "نماز کے اوقات لوڈ کرنے میں ناکام",
-    "tryAgain": "دوبارہ کوشش کریں"
+    "tryAgain": "دوبارہ کوشش کریں",
+    "locationPermission": "لوکیشن کی اجازت مسترد کر دی گئی۔ براہ کرم براؤزر سیٹنگز میں اجازت دیں۔",
+    "locationUnavailable": "لوکیشن دستیاب نہیں۔ دوبارہ کوشش کریں یا دستی تلاش کریں۔",
+    "locationTimeout": "لوکیشن کی درخواست کا وقت ختم ہوگیا۔ دوبارہ کوشش کریں۔",
+    "reflectionFailed": "تفکر لوڈ نہیں ہو سکا"
   },
   "names": {
     "title": "اللہ کے 99 نام",
@@ -128,7 +135,8 @@
     "permissionDenied": "اطلاعات کی اجازت مسترد کر دی گئی۔ براؤزر سیٹنگز میں فعال کریں۔",
     "selectPrayers": "اطلاع حاصل کریں:",
     "remindBefore": "نماز سے پہلے یاد دہانی:",
-    "atTime": "وقت پر"
+    "atTime": "وقت پر",
+    "minutesShort": "{{minutes}} منٹ"
   },
   "calendar": {
     "title": "اسلامی کیلنڈر",
@@ -138,5 +146,24 @@
     "date": "تاریخ",
     "showingFirst": "پہلے",
     "days": "دن دکھائے جا رہے ہیں"
+  },
+  "qibla": {
+    "live": "براہِ راست",
+    "yourHeading": "آپ کی سمت",
+    "turn": "رخ کریں",
+    "headingDegrees": "شمال سے {{degrees}}°",
+    "facing": "قبلہ رخ",
+    "turnDegrees": "رخ {{degrees}}°",
+    "enable": "براہِ راست کمپاس فعال کریں",
+    "denied": "کمپاس تک رسائی مسترد کر دی گئی۔ سیٹنگز میں فعال کریں۔",
+    "unsupported": "یہ ڈیوائس کمپاس کی حمایت نہیں کرتا۔",
+    "pointDevice": "اپنے ڈیوائس کو شمال سے {{degrees}}° پر رکھیں۔",
+    "rotate": "اپنے ڈیوائس کو گھمائیں حتیٰ کہ تیر اوپر کعبہ کی طرف ہو 🕋",
+    "cardinal": {
+      "n": "ش",
+      "e": "م",
+      "s": "ج",
+      "w": "غ"
+    }
   }
 }

@@ -30,6 +30,7 @@ export function SettingsPanel({
   onSettingsChange,
 }: SettingsPanelProps) {
   const { t } = useTranslations(locale);
+  const isRTL = locale === 'ar' || locale === 'ur';
   const [settings, setSettings] = useState<StoredCalculationSettings>({
     method: CalculationMethod.MWL,
     school: AsrSchool.Standard,
@@ -63,7 +64,10 @@ export function SettingsPanel({
       />
 
       {/* Panel */}
-      <div className="fixed inset-y-0 end-0 z-50 w-full max-w-md overflow-y-auto bg-white shadow-2xl dark:bg-surface-900 sm:rounded-s-2xl">
+      <div
+        className="fixed inset-y-0 end-0 z-50 w-full max-w-md overflow-y-auto bg-white shadow-2xl dark:bg-surface-900 sm:rounded-s-2xl"
+        dir={isRTL ? 'rtl' : 'ltr'}
+      >
         {/* Header */}
         <div className="sticky top-0 flex items-center justify-between border-b border-surface-200 bg-white px-6 py-4 dark:border-surface-700 dark:bg-surface-900">
           <h2 className="text-lg font-semibold text-surface-900 dark:text-white">

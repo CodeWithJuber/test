@@ -57,7 +57,8 @@
     "tryDifferentSearch": "جرّب تهجئة مختلفة أو ابحث عن مدينة قريبة",
     "permissionDenied": "تم رفض إذن الموقع",
     "changeLocation": "تغيير الموقع",
-    "topCities": "المدن الشائعة"
+    "topCities": "المدن الشائعة",
+    "current": "الحالي"
   },
   "settings": {
     "title": "الإعدادات",
@@ -92,6 +93,7 @@
     "placeholder": "اطرح سؤالاً...",
     "send": "إرسال",
     "todayReflection": "تأمل اليوم",
+    "refresh": "تحديث التأمل",
     "stalled": "الاستجابة تستغرق وقتاً أطول من المعتاد. اضغط إعادة المحاولة.",
     "dismiss": "تجاهل",
     "quickPrompts": {
@@ -107,12 +109,17 @@
   },
   "footer": {
     "madeWith": "صُنع بإيمان وعناية",
-    "topCities": "المدن الشائعة"
+    "topCities": "المدن الشائعة",
+    "copyright": "© {{year}} {{app}}. جميع الحقوق محفوظة."
   },
   "errors": {
     "locationFailed": "فشل في الحصول على الموقع",
     "prayerTimesFailed": "فشل في تحميل مواقيت الصلاة",
-    "tryAgain": "حاول مرة أخرى"
+    "tryAgain": "حاول مرة أخرى",
+    "locationPermission": "تم رفض إذن الموقع. يرجى السماح بالوصول في إعدادات المتصفح.",
+    "locationUnavailable": "الموقع غير متاح. يرجى المحاولة مرة أخرى أو البحث يدويًا.",
+    "locationTimeout": "انتهت مهلة طلب الموقع. يرجى المحاولة مرة أخرى.",
+    "reflectionFailed": "تعذر تحميل التأمل"
   },
   "names": {
     "title": "أسماء الله الحسنى",
@@ -128,7 +135,8 @@
     "permissionDenied": "تم رفض إذن الإشعارات. يرجى التفعيل من إعدادات المتصفح.",
     "selectPrayers": "تلقي إشعارات لـ:",
     "remindBefore": "ذكّرني قبل الصلاة:",
-    "atTime": "في الوقت"
+    "atTime": "في الوقت",
+    "minutesShort": "{{minutes}}د"
   },
   "calendar": {
     "title": "التقويم الإسلامي",
@@ -138,5 +146,24 @@
     "date": "التاريخ",
     "showingFirst": "عرض أول",
     "days": "أيام"
+  },
+  "qibla": {
+    "live": "مباشر",
+    "yourHeading": "اتجاهك",
+    "turn": "اتجه",
+    "headingDegrees": "{{degrees}}° من الشمال",
+    "facing": "متجه للقبلة",
+    "turnDegrees": "اتجه {{degrees}}°",
+    "enable": "تفعيل البوصلة الحية",
+    "denied": "تم رفض الوصول للبوصلة. قم بالتمكين من الإعدادات.",
+    "unsupported": "البوصلة غير متوفرة على هذا الجهاز.",
+    "pointDevice": "وجه جهازك {{degrees}}° من الشمال.",
+    "rotate": "أدر جهازك حتى يشير السهم للأعلى 🕋",
+    "cardinal": {
+      "n": "ش",
+      "e": "شـر",
+      "s": "ج",
+      "w": "غ"
+    }
   }
 }

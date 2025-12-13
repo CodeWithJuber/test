@@ -22,13 +22,6 @@ interface HeaderProps {
   onSettingsClick: () => void;
 }
 
-const localeNames: Record<string, string> = {
-  en: 'English',
-  ar: 'العربية',
-  ur: 'اردو',
-  hi: 'हिन्दी',
-};
-
 export function Header({ locale, onSettingsClick }: HeaderProps) {
   const { t } = useTranslations(locale);
   const { theme, setTheme, resolvedTheme } = useTheme();
@@ -37,6 +30,13 @@ export function Header({ locale, onSettingsClick }: HeaderProps) {
   const [mounted, setMounted] = useState(false);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const localeNames: Record<string, string> = {
+    en: t('language.en'),
+    ar: t('language.ar'),
+    ur: t('language.ur'),
+    hi: t('language.hi'),
+  };
 
   // Set mounted after hydration
   useEffect(() => {

@@ -126,6 +126,7 @@ function FormattedResponse({ content }: { content: string }) {
 
 export function ChatInterface({ locale, className }: ChatInterfaceProps) {
   const { t } = useTranslations(locale);
+  const isRTL = locale === 'ar' || locale === 'ur';
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -265,7 +266,7 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
   ];
 
   return (
-    <div className={cn('card flex h-[500px] flex-col', className)}>
+    <div className={cn('card flex h-[500px] flex-col', className)} dir={isRTL ? 'rtl' : 'ltr'}>
       {/* Header */}
       <div className="mb-4 flex items-center gap-3 border-b border-surface-200 pb-4 dark:border-surface-700">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white">
@@ -319,8 +320,14 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
                   className={cn(
                     'max-w-[90%]',
                     message.role === 'user'
-                      ? 'bg-emerald-500 text-white rounded-2xl rounded-br-md px-4 py-2'
-                      : 'bg-surface-100 dark:bg-surface-800 text-surface-900 dark:text-white rounded-2xl rounded-bl-md px-4 py-3'
+                      ? cn(
+                          'bg-emerald-500 text-white rounded-2xl px-4 py-2',
+                          isRTL ? 'rounded-bl-md' : 'rounded-br-md'
+                        )
+                      : cn(
+                          'bg-surface-100 dark:bg-surface-800 text-surface-900 dark:text-white rounded-2xl px-4 py-3',
+                          isRTL ? 'rounded-br-md' : 'rounded-bl-md'
+                        )
                   )}
                 >
                   {message.role === 'assistant' ? (

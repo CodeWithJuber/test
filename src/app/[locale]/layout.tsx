@@ -88,7 +88,10 @@ export default function LocaleLayout({ children, params }: LocaleLayoutProps) {
         enableSystem
         disableTransitionOnChange
       >
-        <div className={`min-h-screen bg-islamic-pattern antialiased ${isRTL ? 'font-arabic' : 'font-sans'}`}>
+        <div
+          dir={isRTL ? 'rtl' : 'ltr'}
+          className={`min-h-screen bg-islamic-pattern antialiased ${isRTL ? 'font-arabic' : 'font-sans'}`}
+        >
           {children}
         </div>
       </ThemeProvider>

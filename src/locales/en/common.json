@@ -57,7 +57,8 @@
     "tryDifferentSearch": "Try another spelling or search nearby cities",
     "permissionDenied": "Location permission denied",
     "changeLocation": "Change Location",
-    "topCities": "Popular Cities"
+    "topCities": "Popular Cities",
+    "current": "Current"
   },
   "settings": {
     "title": "Settings",
@@ -92,6 +93,7 @@
     "placeholder": "Ask a question...",
     "send": "Send",
     "todayReflection": "Today's Reflection",
+    "refresh": "Refresh reflection",
     "stalled": "The response is taking longer than usual. Tap retry to try again.",
     "dismiss": "Dismiss",
     "quickPrompts": {
@@ -107,12 +109,17 @@
   },
   "footer": {
     "madeWith": "Made with faith and care",
-    "topCities": "Popular Cities"
+    "topCities": "Popular Cities",
+    "copyright": "© {{year}} {{app}}. All rights reserved."
   },
   "errors": {
     "locationFailed": "Failed to get location",
     "prayerTimesFailed": "Failed to load prayer times",
-    "tryAgain": "Try Again"
+    "tryAgain": "Try Again",
+    "locationPermission": "Location permission denied. Please allow access in your browser settings.",
+    "locationUnavailable": "Location unavailable. Please try again or search manually.",
+    "locationTimeout": "Location request timed out. Please try again.",
+    "reflectionFailed": "Unable to load reflection"
   },
   "names": {
     "title": "99 Names of Allah",
@@ -128,7 +135,8 @@
     "permissionDenied": "Notification permission denied. Please enable in browser settings.",
     "selectPrayers": "Get notified for:",
     "remindBefore": "Remind me before prayer:",
-    "atTime": "At time"
+    "atTime": "At time",
+    "minutesShort": "{{minutes}}m"
   },
   "calendar": {
     "title": "Islamic Calendar",
@@ -138,5 +146,24 @@
     "date": "Date",
     "showingFirst": "Showing first",
     "days": "days"
+  },
+  "qibla": {
+    "live": "Live",
+    "yourHeading": "Your Heading",
+    "turn": "Turn",
+    "headingDegrees": "{{degrees}}° from North",
+    "facing": "Facing Qibla",
+    "turnDegrees": "Turn {{degrees}}°",
+    "enable": "Enable Live Compass",
+    "denied": "Compass access denied. Enable in settings.",
+    "unsupported": "Compass not available on this device.",
+    "pointDevice": "Point your device {{degrees}}° from North.",
+    "rotate": "Rotate your device until the arrow points up 🕋",
+    "cardinal": {
+      "n": "N",
+      "e": "E",
+      "s": "S",
+      "w": "W"
+    }
   }
 }

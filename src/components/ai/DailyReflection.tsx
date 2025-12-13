@@ -62,11 +62,11 @@ export function DailyReflection({
       setStoredReflection(locale, content);
     } catch (err) {
       console.error('Reflection error:', err);
-      setError('Unable to load reflection');
+      setError(t('errors.reflectionFailed'));
     } finally {
       setIsLoading(false);
     }
-  }, [locale, nextPrayer]);
+  }, [locale, nextPrayer, t]);
 
   useEffect(() => {
     fetchReflection();
@@ -90,7 +90,7 @@ export function DailyReflection({
           onClick={() => fetchReflection(true)}
           disabled={isLoading}
           className="btn-ghost btn-icon h-8 w-8"
-          title="Refresh reflection"
+          title={t('ai.refresh')}
         >
           {isLoading ? (
             <Loader2 className="h-4 w-4 animate-spin" />

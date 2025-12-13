@@ -102,10 +102,10 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
     }
   };
 
-  const GREGORIAN_MONTHS = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-  ];
+  const monthFormatter = new Intl.DateTimeFormat(
+    locale === 'ar' ? 'ar' : locale === 'ur' ? 'ur' : locale === 'hi' ? 'hi' : 'en',
+    { month: 'long' }
+  );
 
   return (
     <div className="card">
@@ -193,7 +193,7 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
             </button>
             <div className="text-center">
               <p className="font-semibold text-surface-900 dark:text-white">
-                {GREGORIAN_MONTHS[selectedMonth]} {selectedYear}
+                {monthFormatter.format(new Date(selectedYear, selectedMonth, 1))} {selectedYear}
               </p>
             </div>
             <button
@@ -213,7 +213,7 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-surface-200 dark:border-surface-700">
-                    <th className="py-2 px-1 text-left font-medium text-surface-500">{t('calendar.date')}</th>
+                    <th className="py-2 px-1 text-start font-medium text-surface-500">{t('calendar.date')}</th>
                     <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.fajr')}</th>
                     <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.dhuhr')}</th>
                     <th className="py-2 px-1 text-center font-medium text-surface-500">{t('prayers.asr')}</th>

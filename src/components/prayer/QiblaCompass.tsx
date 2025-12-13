@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Compass, Navigation, AlertCircle, Smartphone } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
-import { getCardinalDirection } from '@/lib/api/qibla';
 import { cn } from '@/lib/utils';
 
 interface QiblaCompassProps {
@@ -14,7 +13,7 @@ interface QiblaCompassProps {
 
 export function QiblaCompass({ locale, direction, className }: QiblaCompassProps) {
   const { t } = useTranslations(locale);
-  const cardinal = getCardinalDirection(direction);
+  const isRTL = locale === 'ar' || locale === 'ur';
 
   const [deviceHeading, setDeviceHeading] = useState<number | null>(null);
   const [permissionState, setPermissionState] = useState<'prompt' | 'granted' | 'denied' | 'unsupported'>('prompt');
@@ -109,7 +108,7 @@ export function QiblaCompass({ locale, direction, className }: QiblaCompassProps
   }, [permissionState, requestPermission]);
 
   return (
-    <div className={cn('card', className)}>
+    <div className={cn('card', className)} dir={isRTL ? 'rtl' : 'ltr'}>
       <div className="mb-4">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-semibold text-surface-900 dark:text-white flex items-center gap-2">
@@ -118,12 +117,12 @@ export function QiblaCompass({ locale, direction, className }: QiblaCompassProps
           </h3>
           {deviceHeading !== null && (
             <span className="text-xs bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-2 py-1 rounded-full">
-              Live
+              {t('qibla.live')}
             </span>
           )}
         </div>
         <p className="mt-1 text-sm text-surface-500 dark:text-surface-400">
-          {t('labels.qibla')}: {Math.round(direction)}° {cardinal}
+          {t('labels.qibla')}: {t('qibla.headingDegrees', { degrees: Math.round(direction) })}
         </p>
       </div>
 
@@ -143,19 +142,19 @@ export function QiblaCompass({ locale, direction, className }: QiblaCompassProps
               <div className="relative h-full w-full">
                 {/* N */}
                 <span className="absolute left-1/2 top-3 -translate-x-1/2 text-base font-bold text-red-500">
-                  N
+                  {t('qibla.cardinal.n')}
                 </span>
                 {/* E */}
                 <span className="absolute end-3 top-1/2 -translate-y-1/2 text-sm font-bold text-surface-600 dark:text-surface-400">
-                  E
+                  {t('qibla.cardinal.e')}
                 </span>
                 {/* S */}
                 <span className="absolute bottom-3 left-1/2 -translate-x-1/2 text-sm font-bold text-surface-600 dark:text-surface-400">
-                  S
+                  {t('qibla.cardinal.s')}
                 </span>
                 {/* W */}
                 <span className="absolute start-3 top-1/2 -translate-y-1/2 text-sm font-bold text-surface-600 dark:text-surface-400">
-                  W
+                  {t('qibla.cardinal.w')}
                 </span>
               </div>
             </div>
@@ -220,16 +219,20 @@ export function QiblaCompass({ locale, direction, className }: QiblaCompassProps
         {deviceHeading !== null && (
           <div className="flex items-center justify-center gap-4 text-sm">
             <div className="text-center">
-              <p className="text-surface-500 dark:text-surface-400 text-xs">Your Heading</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">{t('qibla.yourHeading')}</p>
               <p className="font-semibold text-surface-900 dark:text-white">{Math.round(deviceHeading)}°</p>
             </div>
             <div className="h-8 w-px bg-surface-200 dark:bg-surface-700" />
             <div className="text-center">
-              <p className="text-surface-500 dark:text-surface-400 text-xs">Turn</p>
+              <p className="text-surface-500 dark:text-surface-400 text-xs">{t('qibla.turn')}</p>
               <p className="font-semibold text-emerald-600 dark:text-emerald-400">
                 {Math.abs(Math.round(qiblaRotation)) < 10
-                  ? '✓ Facing Qibla'
-                  : `${Math.round(qiblaRotation > 180 ? qiblaRotation - 360 : qiblaRotation)}°`
+                  ? t('qibla.facing')
+                  : t('qibla.turnDegrees', {
+                      degrees: Math.round(
+                        qiblaRotation > 180 ? qiblaRotation - 360 : qiblaRotation
+                      ),
+                    })
                 }
               </p>
             </div>
@@ -244,28 +247,28 @@ export function QiblaCompass({ locale, direction, className }: QiblaCompassProps
             className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-medium transition-colors disabled:opacity-50"
           >
             <Smartphone className="h-4 w-4" />
-            Enable Live Compass
+            {t('qibla.enable')}
           </button>
         )}
 
         {permissionState === 'denied' && (
           <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 text-sm bg-amber-50 dark:bg-amber-900/20 p-3 rounded-xl">
             <AlertCircle className="h-4 w-4 flex-shrink-0" />
-            <span>Compass access denied. Enable in settings.</span>
+            <span>{t('qibla.denied')}</span>
           </div>
         )}
 
         {permissionState === 'unsupported' && (
           <div className="text-center text-sm text-surface-500 dark:text-surface-400 bg-surface-100 dark:bg-surface-800 p-3 rounded-xl">
-            <p>Compass not available on this device.</p>
-            <p className="mt-1">Point your device {Math.round(direction)}° from North.</p>
+            <p>{t('qibla.unsupported')}</p>
+            <p className="mt-1">{t('qibla.pointDevice', { degrees: Math.round(direction) })}</p>
           </div>
         )}
 
         {/* Instructions when compass is active */}
         {deviceHeading !== null && Math.abs(qiblaRotation) > 10 && (
           <p className="text-center text-sm text-surface-500 dark:text-surface-400">
-            Rotate your device until the arrow points up 🕋
+            {t('qibla.rotate')}
           </p>
         )}
       </div>
