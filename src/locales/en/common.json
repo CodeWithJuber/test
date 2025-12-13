@@ -4,6 +4,12 @@
     "tagline": "Your Daily Spiritual Companion",
     "description": "Global Islamic prayer times with AI-powered spiritual guidance"
   },
+  "header": {
+    "language": "Language",
+    "preferences": "Preferences",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
   "welcome": {
     "subtitle": "Your complete Islamic companion for prayer times, Qibla direction, and spiritual guidance",
     "setLocation": "Set Your Location",
@@ -56,6 +62,7 @@
     "noResults": "No cities found for \"{{query}}\"",
     "tryDifferentSearch": "Try another spelling or search nearby cities",
     "permissionDenied": "Location permission denied",
+    "enableLocationHelp": "Enable location in your browser settings to auto-detect, or search manually.",
     "changeLocation": "Change Location",
     "topCities": "Popular Cities"
   },
@@ -86,6 +93,21 @@
     "ur": "اردو",
     "hi": "हिन्दी"
   },
+  "menu": {
+    "quickActions": "Quick actions",
+    "location": "Location",
+    "settings": "Settings",
+    "calculation": "Calculation Method",
+    "help": "About & Help",
+    "close": "Close"
+  },
+  "help": {
+    "title": "About DeenSphere",
+    "description": "Discover how DeenSphere keeps prayer times, Qibla guidance, and daily reflections close at hand on mobile.",
+    "supportTitle": "Need help?",
+    "supportCopy": "Visit the help section for tips or reach out to your local community for support and feedback.",
+    "close": "Close"
+  },
   "ai": {
     "title": "Spiritual Companion",
     "subtitle": "Ask for guidance, duas, or spiritual reflections",
@@ -93,6 +115,12 @@
     "send": "Send",
     "todayReflection": "Today's Reflection",
     "stalled": "The response is taking longer than usual. Tap retry to try again.",
+    "timeout": "The request is taking too long. Please try again.",
+    "cancelled": "Generation stopped.",
+    "genericError": "Something went wrong. Please try again.",
+    "errorMessage": "I apologize, but I was unable to generate a response.",
+    "newMessages": "New messages",
+    "stop": "Stop",
     "dismiss": "Dismiss",
     "quickPrompts": {
       "quran": "Quran Verse",
