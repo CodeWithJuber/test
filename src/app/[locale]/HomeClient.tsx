@@ -3,8 +3,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import {
-  Loader2, AlertCircle, RefreshCw, MapPin, Navigation, Settings,
-  Calendar, Compass, MessageCircle, Star, X, ChevronRight, Clock, Info
+  Loader2, AlertCircle, RefreshCw, MapPin, Settings,
+  Calendar, Compass, MessageCircle, Star, X, ChevronRight, Clock
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -18,7 +18,7 @@ import { NotificationSettings } from '@/components/prayer/NotificationSettings';
 import { useTranslations } from '@/hooks/use-translations';
 import { getPrayerContextForCoordinates, type PrayerContextResult } from '@/lib/prayer-utils';
 import { getQiblaDirection } from '@/lib/api/qibla';
-import { reverseGeocode, getApproxLocationFromIP, getBrowserLocation } from '@/lib/api/geolocation';
+import { getCurrentLocation, getFallbackLocation, type LocationResult } from '@/lib/locationService';
 import {
   getStoredLocation,
   setStoredLocation,
@@ -26,7 +26,6 @@ import {
   type StoredLocation,
   type StoredCalculationSettings,
 } from '@/lib/storage';
-import { type City } from '@/constants/cities';
 import { cn, formatTimeRemaining } from '@/lib/utils';
 
 // Dynamically import ChatInterface
@@ -66,6 +65,7 @@ export function HomeClient({ locale }: HomeClientProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [geolocationError, setGeolocationError] = useState<string | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [activeTab, setActiveTab] = useState<'prayers' | 'qibla' | 'calendar' | 'names' | 'chat'>('prayers');
@@ -135,6 +135,7 @@ export function HomeClient({ locale }: HomeClientProps) {
   const handleLocationSelect = useCallback(async (newLoc: StoredLocation) => {
     setIsLoading(true);
     setError(null);
+    setGeolocationError(null);
     setShowLocationModal(false);
     setStoredLocation(newLoc);
     setLocation(newLoc);
@@ -171,7 +172,7 @@ export function HomeClient({ locale }: HomeClientProps) {
 
       // Try IP detection first
       try {
-        const ipLocation = await getApproxLocationFromIP();
+        const ipLocation = await getFallbackLocation();
         if (ipLocation) {
           const newLocation: StoredLocation = {
             latitude: ipLocation.latitude,
@@ -198,56 +199,53 @@ export function HomeClient({ locale }: HomeClientProps) {
     initializeLocation();
   }, [fetchPrayerTimes, fetchQibla]);
 
-  // GPS Detection - Fixed version using direct browser API
   const handleUseGPS = useCallback(async () => {
     setIsLoadingLocation(true);
     setError(null);
+    setGeolocationError(null);
 
     try {
-      const position = await getBrowserLocation();
-      const { latitude, longitude } = position.coords;
-      const geocoded = await reverseGeocode(latitude, longitude);
-
-      if (geocoded) {
-        await handleLocationSelect({
-          latitude: geocoded.latitude,
-          longitude: geocoded.longitude,
-          city: geocoded.city,
-          country: geocoded.country,
-          countryCode: geocoded.countryCode,
-        });
-      } else {
-        setError(t('errors.locationFailed'));
-      }
+      const geocoded = await getCurrentLocation();
+      await handleLocationSelect({
+        latitude: geocoded.latitude,
+        longitude: geocoded.longitude,
+        city: geocoded.city,
+        country: geocoded.country,
+        countryCode: geocoded.countryCode,
+      });
     } catch (err) {
       console.error('GPS error:', err);
       if (err instanceof GeolocationPositionError) {
         switch (err.code) {
           case err.PERMISSION_DENIED:
-            setError('Location permission denied. Please allow location access in your browser settings.');
+            setGeolocationError(
+              'Enable location in your browser settings to auto-detect your city. You can still search manually below.'
+            );
             break;
           case err.POSITION_UNAVAILABLE:
-            setError('Location unavailable. Please try again or search manually.');
+            setGeolocationError('Location unavailable. Please try again or search manually.');
             break;
           case err.TIMEOUT:
-            setError('Location request timed out. Please try again.');
+            setGeolocationError('Location request timed out. Please try again or search manually.');
             break;
           default:
-            setError(t('errors.locationFailed'));
+            setGeolocationError(t('errors.locationFailed'));
         }
+      } else if (err instanceof Error) {
+        setGeolocationError(err.message);
       } else {
-        setError(t('errors.locationFailed'));
+        setGeolocationError(t('errors.locationFailed'));
       }
     }
     setIsLoadingLocation(false);
   }, [handleLocationSelect, t]);
 
-  const handleCitySelect = useCallback(async (city: City) => {
+  const handleCitySelect = useCallback(async (city: LocationResult) => {
     await handleLocationSelect({
-      latitude: city.lat,
-      longitude: city.lng,
-      city: city.n,
-      country: city.c,
+      latitude: city.latitude,
+      longitude: city.longitude,
+      city: city.city,
+      country: city.country,
       countryCode: city.countryCode,
     });
   }, [handleLocationSelect]);
@@ -273,92 +271,6 @@ export function HomeClient({ locale }: HomeClientProps) {
       </div>
     );
   }
-
-  // Location Modal Component
-  const LocationModal = () => (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-white dark:bg-surface-900 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
-        {/* Modal Header */}
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-600 p-6 text-white sticky top-0">
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="text-xl font-bold">{t('welcome.setLocation')}</h2>
-            {prayerData && (
-              <button
-                onClick={() => setShowLocationModal(false)}
-                className="p-2 hover:bg-white/20 rounded-full transition-colors"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            )}
-          </div>
-          <p className="text-emerald-100 text-sm">{t('welcome.subtitle')}</p>
-        </div>
-
-        <div className="p-6 space-y-4">
-          {/* Current Location Display */}
-          {location && (
-            <div className="flex items-center gap-3 p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800">
-              <div className="p-2 bg-emerald-100 dark:bg-emerald-800 rounded-lg">
-                <MapPin className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <div className="flex-1">
-                <p className="font-semibold text-surface-900 dark:text-white">{location.city}</p>
-                <p className="text-sm text-surface-500">{location.country}</p>
-              </div>
-              <span className="text-xs bg-emerald-100 dark:bg-emerald-800 text-emerald-700 dark:text-emerald-300 px-2 py-1 rounded-full">
-                Current
-              </span>
-            </div>
-          )}
-
-          {/* GPS Button */}
-          <button
-            onClick={handleUseGPS}
-            disabled={isLoadingLocation}
-            className="w-full flex items-center justify-center gap-3 py-4 px-6 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white rounded-xl font-semibold transition-all disabled:opacity-50 shadow-lg shadow-emerald-500/25"
-          >
-            {isLoadingLocation ? (
-              <>
-                <Loader2 className="h-5 w-5 animate-spin" />
-                <span>Detecting...</span>
-              </>
-            ) : (
-              <>
-                <Navigation className="h-5 w-5" />
-                <span>{t('welcome.detectLocation')}</span>
-              </>
-            )}
-          </button>
-
-          <div className="relative py-2">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-surface-200 dark:border-surface-700" />
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-3 bg-white dark:bg-surface-900 text-surface-500">{t('welcome.or')}</span>
-            </div>
-          </div>
-
-          {/* Search */}
-          <LocationSearch
-            locale={locale}
-            currentCity={location?.city}
-            currentCountry={location?.country}
-            onSelectCity={handleCitySelect}
-            onUseCurrentLocation={handleUseGPS}
-            isLoadingLocation={isLoadingLocation}
-          />
-
-          {error && (
-            <div className="flex items-start gap-2 text-red-600 dark:text-red-400 text-sm bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-200 dark:border-red-800">
-              <AlertCircle className="h-5 w-5 flex-shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
 
   // Bottom Navigation for Mobile - Fixed at bottom, no scrolling
   const BottomNav = () => (
@@ -393,10 +305,9 @@ export function HomeClient({ locale }: HomeClientProps) {
     <div className="flex min-h-screen flex-col bg-surface-50 dark:bg-surface-950">
       <Header
         locale={locale}
-        onSettingsClick={() => openSettingsPanel(null)}
-        onOpenLocation={() => setShowLocationModal(true)}
-        onOpenCalculationMethod={() => openSettingsPanel('calculation')}
-        onOpenHelp={() => setIsHelpOpen(true)}
+        location={location}
+        onLocationClick={() => setShowLocationModal(true)}
+        onSettingsClick={() => setIsSettingsOpen(true)}
       />
 
       <main className="flex-1 pb-20 lg:pb-0">
@@ -612,7 +523,16 @@ export function HomeClient({ locale }: HomeClientProps) {
       <BottomNav />
 
       {/* Location Modal */}
-      {showLocationModal && <LocationModal />}
+      <LocationSearch
+        locale={locale}
+        isOpen={showLocationModal}
+        currentLocation={location}
+        onClose={() => setShowLocationModal(false)}
+        onSelectLocation={handleCitySelect}
+        onUseCurrentLocation={handleUseGPS}
+        isLoadingLocation={isLoadingLocation}
+        geolocationError={geolocationError}
+      />
 
       <SettingsPanel
         locale={locale}

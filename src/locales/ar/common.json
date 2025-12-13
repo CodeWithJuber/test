@@ -62,6 +62,7 @@
     "noResults": "لا توجد مدن لـ \"{{query}}\"",
     "tryDifferentSearch": "جرّب تهجئة مختلفة أو ابحث عن مدينة قريبة",
     "permissionDenied": "تم رفض إذن الموقع",
+    "enableLocationHelp": "Enable location in your browser settings to auto-detect, or search manually.",
     "changeLocation": "تغيير الموقع",
     "topCities": "المدن الشائعة"
   },

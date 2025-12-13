@@ -62,6 +62,7 @@
     "noResults": "No cities found for \"{{query}}\"",
     "tryDifferentSearch": "Try another spelling or search nearby cities",
     "permissionDenied": "Location permission denied",
+    "enableLocationHelp": "Enable location in your browser settings to auto-detect, or search manually.",
     "changeLocation": "Change Location",
     "topCities": "Popular Cities"
   },
