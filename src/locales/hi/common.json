@@ -43,7 +43,9 @@
     "gregorianDate": "ईसवी तारीख़",
     "qibla": "क़िबला की तरफ़",
     "qiblaCompass": "क़िबला कंपास",
-    "degrees": "डिग्री"
+    "degrees": "डिग्री",
+    "localTime": "स्थानीय समय",
+    "method": "हिसाब की विधि"
   },
   "location": {
     "title": "जगह",

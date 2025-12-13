@@ -43,7 +43,9 @@
     "gregorianDate": "عیسوی تاریخ",
     "qibla": "قبلہ کی سمت",
     "qiblaCompass": "قبلہ نما",
-    "degrees": "ڈگری"
+    "degrees": "ڈگری",
+    "localTime": "مقامی وقت",
+    "method": "حساب کا طریقہ"
   },
   "location": {
     "title": "مقام",

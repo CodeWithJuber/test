@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import {
-  Loader2, AlertCircle, RefreshCw, MapPin, Navigation,
+  Loader2, AlertCircle, RefreshCw, MapPin, Navigation, Settings,
   Calendar, Compass, MessageCircle, Star, X, ChevronRight, Clock
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
@@ -27,7 +27,7 @@ import {
   type StoredCalculationSettings,
 } from '@/lib/storage';
 import { type City } from '@/constants/cities';
-import { cn } from '@/lib/utils';
+import { cn, formatTimeRemaining } from '@/lib/utils';
 
 // Dynamically import ChatInterface
 const ChatInterface = dynamic(
@@ -40,6 +40,17 @@ const HijriCalendar = dynamic(
   () => import('@/components/islamic/HijriCalendar').then((mod) => mod.HijriCalendar),
   { loading: () => <div className="card h-[300px] flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-primary-500" /></div>, ssr: false }
 );
+
+const prayerLabelKeys: Record<string, string> = {
+  Fajr: 'prayers.fajr',
+  Sunrise: 'prayers.sunrise',
+  Dhuhr: 'prayers.dhuhr',
+  Asr: 'prayers.asr',
+  Maghrib: 'prayers.maghrib',
+  Isha: 'prayers.isha',
+  Imsak: 'prayers.imsak',
+  Midnight: 'prayers.midnight',
+};
 
 interface HomeClientProps {
   locale: string;
@@ -58,10 +69,29 @@ export function HomeClient({ locale }: HomeClientProps) {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [activeTab, setActiveTab] = useState<'prayers' | 'qibla' | 'calendar' | 'names' | 'chat'>('prayers');
+  const [localTime, setLocalTime] = useState('');
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Keep local time in sync for the detected timezone
+  useEffect(() => {
+    if (!prayerData?.meta.timezone) return;
+
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: prayerData.meta.timezone,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+
+    const updateTime = () => setLocalTime(formatter.format(new Date()));
+    updateTime();
+
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, [prayerData?.meta.timezone]);
 
   const fetchPrayerTimes = useCallback(
     async (loc: StoredLocation, calcSettings: StoredCalculationSettings) => {
@@ -354,8 +384,13 @@ export function HomeClient({ locale }: HomeClientProps) {
       <main className="flex-1 pb-20 lg:pb-0">
         {/* Hero Section with Location & Date */}
         {location && prayerData && (
-          <div className="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white">
-            <div className="mx-auto max-w-6xl px-4 py-5">
+          <div className="relative overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white">
+            <div className="absolute inset-0 opacity-20">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.25)_0,transparent_35%),radial-gradient(circle_at_80%_0,rgba(255,255,255,0.18)_0,transparent_30%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(16,185,129,0.35),transparent_45%)]" />
+            </div>
+
+            <div className="relative mx-auto max-w-6xl px-4 py-5">
               {/* Location Row */}
               <div className="flex items-center justify-between mb-4">
                 <button
@@ -408,6 +443,46 @@ export function HomeClient({ locale }: HomeClientProps) {
                     <p className="text-white/80 text-sm">
                       {prayerData.date.gregorian.day} {prayerData.date.gregorian.month.en} {prayerData.date.gregorian.year}
                     </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Context chips */}
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="flex items-center gap-3 rounded-2xl bg-white/15 p-4 shadow-lg shadow-emerald-900/20">
+                  <div className="rounded-xl bg-white/25 p-3">
+                    <Clock className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/80">{t('labels.nextPrayer')}</p>
+                    <p className="text-sm font-semibold">
+                      {t(prayerLabelKeys[prayerData.nextPrayer] || prayerData.nextPrayer)}
+                    </p>
+                    <p className="text-xs text-white/80">
+                      {t('labels.timeRemaining')}: <span className="font-semibold text-white">{formatTimeRemaining(prayerData.remainingMs)}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-2xl bg-white/10 p-4 backdrop-blur">
+                  <div className="rounded-xl bg-white/20 p-3">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/80">{t('labels.localTime')}</p>
+                    <p className="text-sm font-semibold">{localTime || '--:--:--'}</p>
+                    <p className="text-xs text-white/80">{prayerData.meta.timezone}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-2xl bg-white/10 p-4 backdrop-blur">
+                  <div className="rounded-xl bg-white/20 p-3">
+                    <Settings className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/80">{t('labels.method')}</p>
+                    <p className="text-sm font-semibold">{prayerData.meta.method.name}</p>
+                    <p className="text-xs text-white/80">{t('settings.title')}</p>
                   </div>
                 </div>
               </div>

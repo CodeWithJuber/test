@@ -43,7 +43,9 @@
     "gregorianDate": "Gregorian Date",
     "qibla": "Qibla Direction",
     "qiblaCompass": "Qibla Compass",
-    "degrees": "degrees"
+    "degrees": "degrees",
+    "localTime": "Local Time",
+    "method": "Calculation Method"
   },
   "location": {
     "title": "Location",
