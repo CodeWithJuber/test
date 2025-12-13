@@ -137,6 +137,10 @@
     "today": "اليوم",
     "date": "التاريخ",
     "showingFirst": "عرض أول",
-    "days": "أيام"
+    "days": "أيام",
+    "loadMore": "عرض المزيد من الأيام",
+    "showAll": "عرض الشهر كاملًا",
+    "allDaysLoaded": "تم عرض كل الأيام",
+    "showingDays": "عرض {{count}} من أصل {{total}} يومًا"
   }
 }
