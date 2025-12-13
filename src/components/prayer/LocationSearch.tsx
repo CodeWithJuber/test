@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { Search, MapPin, Loader2, X, AlertCircle } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import { searchCities, type City } from '@/constants/cities';
@@ -34,13 +34,12 @@ export function LocationSearch({
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Debounced search
-  const debouncedSearch = useMemo(
-    () =>
-      debounce((searchQuery: string) => {
-        const cities = searchCities(searchQuery);
-        setResults(cities);
-        setIsSearching(false);
-      }, 200),
+  const debouncedSearch = useCallback(
+    debounce((searchQuery: string) => {
+      const cities = searchCities(searchQuery);
+      setResults(cities);
+      setIsSearching(false);
+    }, 200),
     []
   );
 
@@ -51,7 +50,6 @@ export function LocationSearch({
     } else {
       setResults([]);
       setIsSearching(false);
-      debouncedSearch.cancel();
     }
 
     return () => debouncedSearch.cancel();
@@ -195,9 +193,7 @@ export function LocationSearch({
               {!isSearching && results.length === 0 && (
                 <div className="flex flex-col items-center gap-2 text-surface-500 dark:text-surface-400">
                   <AlertCircle className="h-5 w-5 text-amber-500" />
-                  <p className="text-sm">
-                    {t('location.noResults', { query })}
-                  </p>
+                  <p className="text-sm">{t('location.noResults', { query })}</p>
                   <p className="text-xs text-surface-400 dark:text-surface-500">
                     {t('location.tryDifferentSearch')}
                   </p>
