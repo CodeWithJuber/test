@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Send, Loader2, Sparkles, Frown, HelpCircle, BookOpen, Moon, Star, HandHeart, RefreshCw } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
+import { normalizeAssistantText } from '@/lib/normalizeAssistantText';
 import { cn } from '@/lib/utils';
 
 interface Message {
@@ -192,7 +193,9 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: data.content || 'I apologize, but I was unable to generate a response.',
+        content: normalizeAssistantText(
+          data.content || 'I apologize, but I was unable to generate a response.'
+        ),
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
@@ -201,8 +204,9 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content:
-          'I apologize, but I encountered an error. Please try again later.',
+        content: normalizeAssistantText(
+          'I apologize, but I encountered an error. Please try again later.'
+        ),
       };
       setMessages((prev) => [...prev, errorMessage]);
       setIsStalled(true);
