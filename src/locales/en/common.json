@@ -21,7 +21,7 @@
     "qibla": "Qibla",
     "calendar": "Calendar",
     "names": "Names",
-    "chat": "Chat"
+    "ai": "AI"
   },
   "prayers": {
     "fajr": "Fajr",
@@ -43,7 +43,9 @@
     "gregorianDate": "Gregorian Date",
     "qibla": "Qibla Direction",
     "qiblaCompass": "Qibla Compass",
-    "degrees": "degrees"
+    "degrees": "degrees",
+    "localTime": "Local Time",
+    "method": "Calculation Method"
   },
   "location": {
     "title": "Location",
@@ -82,9 +84,9 @@
     "hi": "हिन्दी"
   },
   "ai": {
-    "title": "Spiritual Companion",
-    "subtitle": "Ask for guidance, duas, or spiritual reflections",
-    "placeholder": "Ask a question...",
+    "title": "Islamic Knowledge AI",
+    "subtitle": "Quran & Hadith anchored answers, duas, and prophetic wellness",
+    "placeholder": "Ask about faith, wellbeing, or life...",
     "send": "Send",
     "todayReflection": "Today's Reflection",
     "quickPrompts": {
@@ -92,9 +94,24 @@
       "dua": "Daily Dua",
       "sunnah": "Daily Sunnah",
       "dhikr": "Dhikr",
-      "anxious": "I'm Worried",
-      "guidance": "Guidance"
+      "anxious": "Calm My Heart",
+      "guidance": "Guidance",
+      "psychology": "Islamic Psychology",
+      "propheticMedicine": "Prophetic Medicine",
+      "family": "Family Advice"
     },
+    "focus": {
+      "label": "Focus",
+      "balanced": "Balanced",
+      "scholarly": "Scholarly Detail",
+      "wellness": "Mind & Heart Care",
+      "prophetic": "Prophetic Wellness",
+      "balancedHelper": "Concise, actionable answers with references.",
+      "scholarlyHelper": "Add brief scholarly notes and citations when available.",
+      "wellnessHelper": "Include Islamic psychology tips, dhikr, and emotional regulation steps.",
+      "propheticHelper": "Highlight Tibb an-Nabawi guidance, prophetic foods, and dua."
+    },
+    "emptyState": "Ask about Quran, Hadith, Islamic psychology, or prophetic medicine for grounded guidance.",
     "disclaimer": "This AI provides spiritual support but cannot issue fatwas. Please consult qualified scholars for religious rulings.",
     "typing": "Thinking..."
   },
