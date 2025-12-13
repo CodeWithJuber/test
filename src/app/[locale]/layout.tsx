@@ -7,15 +7,15 @@ const locales = ['en', 'ar', 'ur', 'hi'];
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;
+  params: { locale: string };
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: { locale: string };
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale } = params;
 
   const titles: Record<string, string> = {
     en: 'DeenSphere - Islamic Prayer Times',
@@ -70,8 +70,8 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
-  const { locale } = await params;
+export default function LocaleLayout({ children, params }: LocaleLayoutProps) {
+  const { locale } = params;
 
   // Validate locale
   if (!locales.includes(locale)) {
