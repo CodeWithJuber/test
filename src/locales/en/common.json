@@ -115,6 +115,12 @@
     "send": "Send",
     "todayReflection": "Today's Reflection",
     "stalled": "The response is taking longer than usual. Tap retry to try again.",
+    "timeout": "The request is taking too long. Please try again.",
+    "cancelled": "Generation stopped.",
+    "genericError": "Something went wrong. Please try again.",
+    "errorMessage": "I apologize, but I was unable to generate a response.",
+    "newMessages": "New messages",
+    "stop": "Stop",
     "dismiss": "Dismiss",
     "quickPrompts": {
       "quran": "Quran Verse",
