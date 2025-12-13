@@ -57,6 +57,7 @@
     "tryDifferentSearch": "Try another spelling or search nearby cities",
     "permissionDenied": "Location permission denied",
     "changeLocation": "Change Location",
+    "clearSearch": "Clear search",
     "topCities": "Popular Cities"
   },
   "settings": {
@@ -137,6 +138,8 @@
     "today": "Today",
     "date": "Date",
     "showingFirst": "Showing first",
-    "days": "days"
+    "days": "days",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
   }
 }

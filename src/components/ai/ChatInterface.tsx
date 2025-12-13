@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Send, Loader2, Sparkles, Frown, HelpCircle, BookOpen, Moon, Star, HandHeart, RefreshCw } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
+import { Skeleton } from '@/components/ui/Skeleton';
 
 interface Message {
   id: string;
@@ -15,6 +16,16 @@ interface ChatInterfaceProps {
   locale: string;
   className?: string;
 }
+
+const ChatMessageSkeleton = () => (
+  <div className="flex justify-start">
+    <div className="space-y-2 rounded-2xl rounded-bl-md bg-surface-100 p-4 dark:bg-surface-800">
+      <Skeleton className="h-4 w-52" />
+      <Skeleton className="h-4 w-40" />
+      <Skeleton className="h-4 w-32" />
+    </div>
+  </div>
+);
 
 // Component to render formatted AI response
 function FormattedResponse({ content }: { content: string }) {
@@ -265,7 +276,7 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
   ];
 
   return (
-    <div className={cn('card flex h-[500px] flex-col', className)}>
+    <div className={cn('card flex min-h-[520px] max-h-[85vh] flex-col overflow-hidden', className)}>
       {/* Header */}
       <div className="mb-4 flex items-center gap-3 border-b border-surface-200 pb-4 dark:border-surface-700">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white">
@@ -282,13 +293,15 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
       </div>
 
       {/* Messages */}
-      <div className="scrollbar-thin flex-1 space-y-4 overflow-y-auto pe-2">
+      <div className="scrollbar-thin flex-1 space-y-4 overflow-y-auto pe-2 min-h-0">
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
             <Sparkles className="mb-3 h-10 w-10 text-emerald-300 dark:text-emerald-700" />
             <p className="mb-4 text-sm text-surface-500 dark:text-surface-400">
               {t('ai.subtitle')}
             </p>
+
+            {isLoading && <ChatMessageSkeleton />}
 
             {/* Quick Prompts */}
             <div className="grid w-full grid-cols-2 sm:grid-cols-3 gap-2">
@@ -297,7 +310,7 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
                   key={index}
                   onClick={() => handleQuickPrompt(item.prompt, item.mode)}
                   disabled={isLoading}
-                  className="flex flex-col items-center gap-1 rounded-lg bg-surface-100 px-3 py-3 text-center text-sm text-surface-600 transition-colors hover:bg-surface-200 disabled:opacity-50 dark:bg-surface-800 dark:text-surface-300 dark:hover:bg-surface-700"
+                  className="flex min-h-[64px] flex-col items-center gap-1 rounded-lg bg-surface-100 px-3 py-3 text-center text-sm text-surface-600 transition-colors hover:bg-surface-200 disabled:opacity-50 dark:bg-surface-800 dark:text-surface-300 dark:hover:bg-surface-700"
                 >
                   <item.icon className="h-5 w-5 text-emerald-500" />
                   <span className="text-xs">{item.label}</span>
@@ -333,15 +346,22 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
             ))}
 
             {isLoading && (
-            <div className="flex justify-start">
-              <div className="bg-surface-100 dark:bg-surface-800 rounded-2xl rounded-bl-md px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <Loader2 className="h-4 w-4 animate-spin text-emerald-500" />
-                  <span className="text-sm text-surface-600 dark:text-surface-400">{t('ai.typing')}</span>
+              <div className="space-y-2">
+                <div className="flex justify-start">
+                  <div className="rounded-2xl rounded-bl-md bg-surface-100 px-4 py-3 dark:bg-surface-800">
+                    <div className="flex items-center gap-2 pb-2 text-surface-600 dark:text-surface-400">
+                      <Loader2 className="h-4 w-4 animate-spin text-emerald-500" />
+                      <span className="text-sm">{t('ai.typing')}</span>
+                    </div>
+                    <div className="space-y-2">
+                      <Skeleton className="h-3 w-48" />
+                      <Skeleton className="h-3 w-40" />
+                      <Skeleton className="h-3 w-32" />
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
             {isStalled && (
               <div className="flex flex-col items-start gap-2 text-sm text-surface-600 dark:text-surface-400">
@@ -377,7 +397,7 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
             key={index}
             onClick={() => handleQuickPrompt(item.prompt, item.mode)}
             disabled={isLoading}
-            className="inline-flex min-w-[140px] items-center gap-2 rounded-lg bg-surface-100 px-3 py-2 text-sm text-surface-600 transition-colors hover:bg-surface-200 disabled:opacity-50 dark:bg-surface-800 dark:text-surface-300 dark:hover:bg-surface-700"
+            className="inline-flex min-w-[140px] items-center gap-2 rounded-lg bg-surface-100 px-3 py-2 text-sm text-surface-600 transition-colors hover:bg-surface-200 disabled:opacity-50 dark:bg-surface-800 dark:text-surface-300 dark:hover:bg-surface-700 min-h-[44px]"
           >
             <item.icon className="h-4 w-4 text-emerald-500" />
             <span className="text-xs">{item.label}</span>
@@ -391,32 +411,34 @@ export function ChatInterface({ locale, className }: ChatInterfaceProps) {
       </p>
 
       {/* Input */}
-      <div className="flex gap-2">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault();
-              sendMessage(input);
-            }
-          }}
-          placeholder={t('ai.placeholder')}
-          disabled={isLoading}
-          className="input flex-1"
-        />
-        <button
-          onClick={() => sendMessage(input)}
-          disabled={isLoading || !input.trim()}
-          className="flex items-center justify-center px-4 py-2 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white rounded-xl transition-colors"
-        >
-          {isLoading ? (
-            <Loader2 className="h-5 w-5 animate-spin" />
-          ) : (
-            <Send className="h-5 w-5" />
-          )}
-        </button>
+      <div className="sticky bottom-0 left-0 right-0 mt-2 bg-white pt-3 dark:bg-surface-900" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <div className="flex items-center gap-2 rounded-2xl border border-surface-200 bg-surface-50 p-2 shadow-sm dark:border-surface-700 dark:bg-surface-800">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(input);
+              }
+            }}
+            placeholder={t('ai.placeholder')}
+            disabled={isLoading}
+            className="input flex-1 bg-transparent focus:ring-0"
+          />
+          <button
+            onClick={() => sendMessage(input)}
+            disabled={isLoading || !input.trim()}
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-emerald-500 px-4 py-2 text-white transition-colors hover:bg-emerald-600 disabled:opacity-50"
+          >
+            {isLoading ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : (
+              <Send className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </div>
     </div>
   );

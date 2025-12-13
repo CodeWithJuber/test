@@ -87,7 +87,8 @@ export function LocationSearch({
       {/* Current Location Display */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center gap-2 rounded-xl border border-surface-200 bg-white px-4 py-3 text-start transition-colors hover:bg-surface-50 dark:border-surface-700 dark:bg-surface-800 dark:hover:bg-surface-700"
+        className="flex w-full items-center gap-2 rounded-xl border border-surface-200 bg-white px-4 py-3 text-start transition-colors hover:bg-surface-50 dark:border-surface-700 dark:bg-surface-800 dark:hover:bg-surface-700 min-h-[56px]"
+        aria-label={t('location.changeLocation')}
       >
         <MapPin className="h-5 w-5 flex-shrink-0 text-primary-500" />
         <div className="min-w-0 flex-1">
@@ -130,7 +131,8 @@ export function LocationSearch({
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="absolute end-6 top-1/2 -translate-y-1/2 rounded p-1 text-surface-400 hover:bg-surface-100 hover:text-surface-600 dark:hover:bg-surface-700"
+                className="absolute end-5 top-1/2 -translate-y-1/2 rounded-full p-2 text-surface-400 hover:bg-surface-100 hover:text-surface-600 dark:hover:bg-surface-700"
+                aria-label={t('location.clearSearch') || 'Clear search'}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -142,7 +144,7 @@ export function LocationSearch({
             <button
               onClick={handleUseCurrentLocation}
               disabled={isLoadingLocation}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start text-sm transition-colors hover:bg-primary-50 dark:hover:bg-primary-900/20"
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start text-sm transition-colors hover:bg-primary-50 dark:hover:bg-primary-900/20 min-h-[48px]"
             >
               {isLoadingLocation ? (
                 <Loader2 className="h-4 w-4 animate-spin text-primary-500" />
@@ -162,9 +164,9 @@ export function LocationSearch({
                 <button
                   key={city.id}
                   onClick={() => handleSelectCity(city)}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start transition-colors hover:bg-surface-100 dark:hover:bg-surface-700"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start transition-colors hover:bg-surface-100 dark:hover:bg-surface-700 min-h-[52px]"
                 >
-                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-surface-100 text-xs font-semibold text-surface-500 dark:bg-surface-700 dark:text-surface-400">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-surface-100 text-xs font-semibold text-surface-500 dark:bg-surface-700 dark:text-surface-400">
                     {city.countryCode}
                   </div>
                   <div className="min-w-0 flex-1">

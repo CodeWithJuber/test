@@ -9,11 +9,13 @@ import {
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { PrayerCard } from '@/components/prayer/PrayerCard';
+import { PrayerCardSkeleton } from '@/components/prayer/PrayerCardSkeleton';
 import { QiblaCompass } from '@/components/prayer/QiblaCompass';
 import { LocationSearch } from '@/components/prayer/LocationSearch';
 import { SettingsPanel } from '@/components/prayer/SettingsPanel';
 import { DailyReflection } from '@/components/ai/DailyReflection';
 import { NamesOfAllah } from '@/components/islamic/NamesOfAllah';
+import { HijriCalendarSkeleton } from '@/components/islamic/HijriCalendarSkeleton';
 import { NotificationSettings } from '@/components/prayer/NotificationSettings';
 import { useTranslations } from '@/hooks/use-translations';
 import { getPrayerContextForCoordinates, type PrayerContextResult } from '@/lib/prayer-utils';
@@ -273,8 +275,8 @@ export function HomeClient({ locale }: HomeClientProps) {
             {prayerData && (
               <button
                 onClick={() => setShowLocationModal(false)}
-                className="p-2 hover:bg-white/20 rounded-full transition-colors"
-              >
+                className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/20"
+                >
                 <X className="h-5 w-5" />
               </button>
             )}
@@ -363,7 +365,7 @@ export function HomeClient({ locale }: HomeClientProps) {
             key={tab.id}
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
             className={cn(
-              'flex flex-col items-center justify-center flex-1 py-1 rounded-lg mx-0.5 transition-all',
+              'flex flex-col items-center justify-center flex-1 py-1 rounded-lg mx-0.5 transition-all min-h-[56px]',
               activeTab === tab.id
                 ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30'
                 : 'text-surface-400 dark:text-surface-500'
@@ -378,10 +380,10 @@ export function HomeClient({ locale }: HomeClientProps) {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface-50 dark:bg-surface-950">
+    <div className="flex min-h-screen flex-col bg-surface-50 dark:bg-surface-950 overflow-x-hidden">
       <Header locale={locale} onSettingsClick={() => setIsSettingsOpen(true)} />
 
-      <main className="flex-1 pb-20 lg:pb-0">
+      <main className="flex-1 overflow-x-hidden pb-20 lg:pb-0">
         {/* Hero Section with Location & Date */}
         {location && prayerData && (
           <div className="relative overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white">
@@ -392,26 +394,27 @@ export function HomeClient({ locale }: HomeClientProps) {
 
             <div className="relative mx-auto max-w-6xl px-4 py-5">
               {/* Location Row */}
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
                 <button
                   onClick={() => setShowLocationModal(true)}
-                  className="flex items-center gap-2 hover:bg-white/10 rounded-xl px-3 py-2 transition-colors group"
+                  className="flex min-h-[52px] flex-1 items-center gap-3 rounded-2xl bg-white/20 px-4 py-3 text-left text-white shadow-lg shadow-emerald-900/30 transition hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                  aria-label={t('location.changeLocation')}
                 >
-                  <div className="p-2 bg-white/20 rounded-lg">
-                    <MapPin className="h-4 w-4" />
+                  <div className="rounded-xl bg-white/20 p-2">
+                    <MapPin className="h-5 w-5" />
                   </div>
-                  <div className="text-left">
-                    <p className="font-semibold text-sm">{location.city}</p>
-                    <p className="text-xs text-white/70">{location.country}</p>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold">{location.city}</p>
+                    <p className="truncate text-xs text-white/80">{location.country}</p>
                   </div>
-                  <ChevronRight className="h-4 w-4 opacity-50 group-hover:opacity-100 transition-opacity" />
+                  <ChevronRight className="ms-auto h-4 w-4 opacity-70" />
                 </button>
 
-                <div className="flex items-center gap-2 bg-white/15 rounded-xl px-3 py-2">
-                  <Compass className="h-4 w-4" />
+                <div className="flex min-h-[52px] items-center gap-3 rounded-2xl bg-white/15 px-4 py-3">
+                  <Compass className="h-5 w-5" />
                   <div className="text-left">
                     <p className="text-xs text-white/70">{t('labels.qibla')}</p>
-                    <p className="font-semibold text-sm">{Math.round(qiblaDirection)}°</p>
+                    <p className="text-sm font-semibold">{Math.round(qiblaDirection)}°</p>
                   </div>
                 </div>
               </div>
@@ -493,9 +496,15 @@ export function HomeClient({ locale }: HomeClientProps) {
         <div className="mx-auto max-w-6xl px-4 py-4">
           {/* Loading */}
           {isLoading && !prayerData && (
-            <div className="flex flex-col items-center justify-center py-20">
-              <Loader2 className="h-12 w-12 animate-spin text-emerald-500 mb-4" />
-              <p className="text-surface-500">{t('location.detecting')}</p>
+            <div className="space-y-4">
+              <div className="card">
+                <div className="flex items-center gap-3">
+                  <Loader2 className="h-5 w-5 animate-spin text-emerald-500" />
+                  <p className="text-sm text-surface-500">{t('location.detecting')}</p>
+                </div>
+              </div>
+              <PrayerCardSkeleton />
+              <HijriCalendarSkeleton />
             </div>
           )}
 
@@ -529,6 +538,7 @@ export function HomeClient({ locale }: HomeClientProps) {
                     remainingMs={prayerData.remainingMs}
                     showImsak={settings?.showImsak}
                     showMidnight={settings?.showMidnight}
+                    onChangeLocation={() => setShowLocationModal(true)}
                   />
                 </div>
 
@@ -562,6 +572,7 @@ export function HomeClient({ locale }: HomeClientProps) {
                     remainingMs={prayerData.remainingMs}
                     showImsak={settings?.showImsak}
                     showMidnight={settings?.showMidnight}
+                    onChangeLocation={() => setShowLocationModal(true)}
                   />
                 )}
                 {activeTab === 'qibla' && (
