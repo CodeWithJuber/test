@@ -6,6 +6,7 @@ import { Compass, Navigation, AlertCircle, Smartphone, Info } from 'lucide-react
 import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 import { useDeviceOrientation } from '@/hooks/use-device-orientation';
+import { getCardinalDirection } from '@/lib/api/qibla';
 
 interface QiblaCompassProps {
   locale: string;

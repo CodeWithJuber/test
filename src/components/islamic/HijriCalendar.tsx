@@ -1,7 +1,7 @@
 'use client';
 
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Calendar, Clock, Loader2 } from 'lucide-react';
 import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
@@ -50,6 +50,11 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
   const [isLoading, setIsLoading] = useState(false);
   const [visibleCount, setVisibleCount] = useState(10);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+
+  const monthFormatter = useMemo(
+    () => new Intl.DateTimeFormat(locale, { month: 'long' }),
+    [locale]
+  );
 
   const currentHijriDay = parseInt(currentDate.hijri.day);
   const currentHijriMonth = currentDate.hijri.month.number;

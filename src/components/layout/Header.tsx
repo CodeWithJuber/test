@@ -17,10 +17,13 @@ import {
 import { cn } from '@/lib/utils';
 import { useTranslations } from '@/hooks/use-translations';
 import { setStoredLocale, type StoredLocation } from '@/lib/storage';
+import { MobileMenuSheet } from './MobileMenuSheet';
 
 interface HeaderProps {
   locale: string;
   onSettingsClick: () => void;
+  onOpenCalculationMethod: () => void;
+  onOpenHelp: () => void;
   location?: StoredLocation | null;
   onLocationClick: () => void;
 }
@@ -32,7 +35,14 @@ const localeNames: Record<string, string> = {
   hi: 'हिन्दी',
 };
 
-export function Header({ locale, onSettingsClick, location, onLocationClick }: HeaderProps) {
+export function Header({
+  locale,
+  onSettingsClick,
+  onOpenCalculationMethod,
+  onOpenHelp,
+  location,
+  onLocationClick,
+}: HeaderProps) {
   const { t } = useTranslations(locale);
   const { theme, setTheme, resolvedTheme } = useTheme();
   const router = useRouter();
@@ -298,6 +308,8 @@ export function Header({ locale, onSettingsClick, location, onLocationClick }: H
               )}
             </div>
 
+            </div>
+
           <div className="md:hidden flex flex-1 items-center justify-between">
             <button
               onClick={toggleMobileMenu}
@@ -384,7 +396,7 @@ export function Header({ locale, onSettingsClick, location, onLocationClick }: H
                       onClick={() => setTheme(value)}
                       className={cn(
                         'flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors',
-                        currentTheme === value
+                        selectedTheme === value
                           ? 'bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300'
                           : 'bg-surface-100 text-surface-700 dark:bg-surface-800 dark:text-surface-300'
                       )}
@@ -414,11 +426,11 @@ export function Header({ locale, onSettingsClick, location, onLocationClick }: H
         )}
       </div>
 
-      <MobileMenuSheet
-        locale={locale}
-        isOpen={isMobileMenuOpen}
-        onClose={() => setIsMobileMenuOpen(false)}
-        onOpenLocation={onOpenLocation}
+        <MobileMenuSheet
+          locale={locale}
+          isOpen={isMobileMenuOpen}
+          onClose={() => setIsMobileMenuOpen(false)}
+          onOpenLocation={onLocationClick}
         onOpenSettings={() => {
           onSettingsClick();
         }}
