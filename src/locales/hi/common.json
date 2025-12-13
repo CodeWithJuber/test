@@ -52,6 +52,9 @@
     "search": "शहर तलाश करें...",
     "useCurrentLocation": "मेरी मौजूदा जगह इस्तेमाल करें",
     "detecting": "जगह का पता लगा रहे हैं...",
+    "searching": "खोज जारी है...",
+    "noResults": "\"{{query}}\" के लिए कोई शहर नहीं मिला",
+    "tryDifferentSearch": "दूसरी वर्तनी आज़माएँ या पास के शहर खोजें",
     "permissionDenied": "जगह की इजाज़त नहीं मिली",
     "changeLocation": "जगह बदलें",
     "topCities": "मशहूर शहर"
@@ -89,6 +92,8 @@
     "placeholder": "सवाल पूछें...",
     "send": "भेजें",
     "todayReflection": "आज का तफ़क्कुर",
+    "stalled": "जवाब सामान्य से ज़्यादा समय ले रहा है। दोबारा कोशिश करें।",
+    "dismiss": "बंद करें",
     "quickPrompts": {
       "quran": "क़ुरआन आयत",
       "dua": "रोज़ाना दुआ",

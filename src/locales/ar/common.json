@@ -52,6 +52,9 @@
     "search": "ابحث عن مدينة...",
     "useCurrentLocation": "استخدم موقعي الحالي",
     "detecting": "جاري تحديد الموقع...",
+    "searching": "جاري البحث...",
+    "noResults": "لا توجد مدن لـ \"{{query}}\"",
+    "tryDifferentSearch": "جرّب تهجئة مختلفة أو ابحث عن مدينة قريبة",
     "permissionDenied": "تم رفض إذن الموقع",
     "changeLocation": "تغيير الموقع",
     "topCities": "المدن الشائعة"
@@ -89,6 +92,8 @@
     "placeholder": "اطرح سؤالاً...",
     "send": "إرسال",
     "todayReflection": "تأمل اليوم",
+    "stalled": "الاستجابة تستغرق وقتاً أطول من المعتاد. اضغط إعادة المحاولة.",
+    "dismiss": "تجاهل",
     "quickPrompts": {
       "quran": "آية قرآنية",
       "dua": "دعاء يومي",

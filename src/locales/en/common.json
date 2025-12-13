@@ -52,6 +52,9 @@
     "search": "Search for a city...",
     "useCurrentLocation": "Use my current location",
     "detecting": "Detecting location...",
+    "searching": "Searching...",
+    "noResults": "No cities found for \"{{query}}\"",
+    "tryDifferentSearch": "Try another spelling or search nearby cities",
     "permissionDenied": "Location permission denied",
     "changeLocation": "Change Location",
     "topCities": "Popular Cities"
@@ -89,6 +92,8 @@
     "placeholder": "Ask a question...",
     "send": "Send",
     "todayReflection": "Today's Reflection",
+    "stalled": "The response is taking longer than usual. Tap retry to try again.",
+    "dismiss": "Dismiss",
     "quickPrompts": {
       "quran": "Quran Verse",
       "dua": "Daily Dua",
