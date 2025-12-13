@@ -28,17 +28,18 @@ import {
 } from '@/lib/storage';
 import { type City } from '@/constants/cities';
 import { cn, formatTimeRemaining } from '@/lib/utils';
+import { CalendarSkeleton, ChatSkeleton, HeroSkeleton, PrayerCardSkeleton } from '@/components/loading/Skeletons';
 
 // Dynamically import ChatInterface
 const ChatInterface = dynamic(
   () => import('@/components/ai/ChatInterface').then((mod) => mod.ChatInterface),
-  { loading: () => <div className="card h-[400px] flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-primary-500" /></div>, ssr: false }
+  { loading: () => <ChatSkeleton />, ssr: false }
 );
 
 // Dynamically import HijriCalendar
 const HijriCalendar = dynamic(
   () => import('@/components/islamic/HijriCalendar').then((mod) => mod.HijriCalendar),
-  { loading: () => <div className="card h-[300px] flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-primary-500" /></div>, ssr: false }
+  { loading: () => <CalendarSkeleton />, ssr: false }
 );
 
 const prayerLabelKeys: Record<string, string> = {
@@ -101,8 +102,9 @@ export function HomeClient({ locale }: HomeClientProps) {
           school: calcSettings.school,
           highLatitudeMethod: calcSettings.highLatitude,
         });
-        if (result) setPrayerData(result);
-        else setError(t('errors.prayerTimesFailed'));
+        if (result) {
+          setPrayerData(result);
+        } else setError(t('errors.prayerTimesFailed'));
       } catch (err) {
         console.error('Prayer times error:', err);
         setError(t('errors.prayerTimesFailed'));
@@ -350,8 +352,8 @@ export function HomeClient({ locale }: HomeClientProps) {
 
   // Bottom Navigation for Mobile - Fixed at bottom, no scrolling
   const BottomNav = () => (
-    <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-surface-900 border-t border-surface-200 dark:border-surface-800 lg:hidden z-40">
-      <div className="flex justify-around items-center h-16 px-1 max-w-lg mx-auto">
+      <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-surface-900 border-t border-surface-200 dark:border-surface-800 lg:hidden z-40">
+      <div className="flex justify-around items-center h-16 px-2 max-w-lg mx-auto">
         {[
           { id: 'prayers', icon: Clock, label: t('tabs.prayers') },
           { id: 'qibla', icon: Compass, label: t('tabs.qibla') },
@@ -363,7 +365,7 @@ export function HomeClient({ locale }: HomeClientProps) {
             key={tab.id}
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
             className={cn(
-              'flex flex-col items-center justify-center flex-1 py-1 rounded-lg mx-0.5 transition-all',
+              'flex flex-col items-center justify-center flex-1 py-2 rounded-lg mx-0.5 transition-all min-h-[44px]',
               activeTab === tab.id
                 ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30'
                 : 'text-surface-400 dark:text-surface-500'
@@ -395,7 +397,7 @@ export function HomeClient({ locale }: HomeClientProps) {
               <div className="flex items-center justify-between mb-4">
                 <button
                   onClick={() => setShowLocationModal(true)}
-                  className="flex items-center gap-2 hover:bg-white/10 rounded-xl px-3 py-2 transition-colors group"
+                  className="flex items-center gap-2 hover:bg-white/10 rounded-xl px-3 py-2 transition-colors group min-h-[44px]"
                 >
                   <div className="p-2 bg-white/20 rounded-lg">
                     <MapPin className="h-4 w-4" />
@@ -413,6 +415,27 @@ export function HomeClient({ locale }: HomeClientProps) {
                     <p className="text-xs text-white/70">{t('labels.qibla')}</p>
                     <p className="font-semibold text-sm">{Math.round(qiblaDirection)}°</p>
                   </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-white/80 flex items-center gap-2">
+                  <span className="inline-flex h-3 w-3 rounded-full bg-emerald-300 animate-pulse" aria-hidden />
+                  {t('labels.nextPrayer')}: {t(prayerLabelKeys[prayerData.nextPrayer] || prayerData.nextPrayer)}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => setShowLocationModal(true)}
+                    className="btn-primary min-h-[44px] px-4"
+                  >
+                    {t('welcome.setLocation')}
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('prayers')}
+                    className="btn-secondary min-h-[44px] px-4"
+                  >
+                    {t('labels.nextPrayer')}
+                  </button>
                 </div>
               </div>
 
@@ -493,9 +516,13 @@ export function HomeClient({ locale }: HomeClientProps) {
         <div className="mx-auto max-w-6xl px-4 py-4">
           {/* Loading */}
           {isLoading && !prayerData && (
-            <div className="flex flex-col items-center justify-center py-20">
-              <Loader2 className="h-12 w-12 animate-spin text-emerald-500 mb-4" />
-              <p className="text-surface-500">{t('location.detecting')}</p>
+            <div className="space-y-4">
+              <HeroSkeleton />
+              <PrayerCardSkeleton />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <CalendarSkeleton />
+                <ChatSkeleton />
+              </div>
             </div>
           )}
 

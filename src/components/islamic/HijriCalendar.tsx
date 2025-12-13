@@ -6,6 +6,7 @@ import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 import type { StoredLocation } from '@/lib/storage';
 import type { PrayerDate } from '@/types/prayer';
+import { CalendarSkeleton } from '../loading/Skeletons';
 
 interface HijriCalendarProps {
   locale: string;
@@ -205,9 +206,7 @@ export function HijriCalendar({ locale, currentDate, location }: HijriCalendarPr
           </div>
 
           {isLoading ? (
-            <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
-            </div>
+            <CalendarSkeleton />
           ) : (
             <div className="overflow-x-auto -mx-4 px-4">
               <table className="w-full text-xs">
